@@ -1,0 +1,122 @@
+import React, { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+import { Navbar } from './components/layout/Navbar';
+import { Footer } from './components/layout/Footer';
+import { CursorFollower } from './components/layout/CursorFollower';
+import { AICampusAssistant } from './components/integrations/AICampusAssistant';
+import { FloatingWhatsApp } from './components/integrations/FloatingWhatsApp';
+
+import { Home } from './pages/Home';
+import { About } from './pages/About';
+import { Programs } from './pages/Programs';
+import { BSComputerScience } from './pages/BSComputerScience';
+import { BBA } from './pages/BBA';
+import { IslamicBanking } from './pages/IslamicBanking';
+import { Admissions } from './pages/Admissions';
+import { FeeStructure } from './pages/FeeStructure';
+import { OurFaculty } from './pages/OurFaculty';
+import { InnovationCenter } from './pages/InnovationCenter';
+import { News } from './pages/News';
+import { NewsDetail } from './pages/NewsDetail';
+import { Login } from './pages/Login';
+import { Contact } from './pages/Contact';
+import { Careers } from './pages/Careers';
+import { AdminDashboard } from './pages/AdminDashboard';
+import { PrivacyPolicy } from './pages/PrivacyPolicy';
+import { TermsOfService } from './pages/TermsOfService';
+
+// Register GSAP plugins
+gsap.registerPlugin(ScrollTrigger);
+
+// Page transition wrapper
+function PageTransition({ children }) {
+  const location = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const ctx = gsap.context(() => {
+      gsap.fromTo('main', 
+        { opacity: 0, y: 10 }, 
+        { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }
+      );
+    });
+    return () => ctx.revert();
+  }, [location.pathname]);
+  return children;
+}
+
+// Wrapper to hide Navbar/Footer for Admin routes
+function MainLayout({ children }) {
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith('/admin');
+
+  if (isAdmin) return <>{children}</>;
+
+  return (
+    <>
+      <Navbar />
+      <main className={`flex-grow ${location.pathname !== '/' ? 'pt-20' : ''}`}>
+        <PageTransition>{children}</PageTransition>
+      </main>
+      <Footer />
+      <FloatingWhatsApp />
+      <AICampusAssistant />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <div className="min-h-screen flex flex-col font-inter bg-brand-light">
+      <CursorFollower />
+
+      <MainLayout>
+        <Routes>
+          {/* Core */}
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/news" element={<News />} />
+          <Route path="/news/:slug" element={<NewsDetail />} />
+          <Route path="/faculty" element={<OurFaculty />} />
+          <Route path="/research" element={<InnovationCenter />} />
+
+          {/* Programs */}
+          <Route path="/programs" element={<Programs />} />
+          <Route path="/programs/cs" element={<BSComputerScience />} />
+          <Route path="/programs/bba" element={<BBA />} />
+          <Route path="/programs/islamic-finance" element={<IslamicBanking />} />
+
+          {/* Admissions */}
+          <Route path="/admissions" element={<Admissions />} />
+          <Route path="/fee-structure" element={<FeeStructure />} />
+
+          {/* Legal */}
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<TermsOfService />} />
+
+          {/* Admin */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/careers" element={<Careers />} />
+
+          {/* 404 */}
+          <Route path="*" element={
+            <div className="min-h-screen flex flex-col items-center justify-center bg-brand-light text-center px-6 pt-20">
+              <div className="text-9xl font-outfit font-black text-brand-gold/20 mb-4">404</div>
+              <h1 className="text-3xl font-outfit font-bold text-brand-navy mb-3">Page Not Found</h1>
+              <p className="text-gray-500 mb-8">The page you're looking for doesn't exist or has been moved.</p>
+              <a href="/" className="inline-flex items-center gap-2 bg-brand-gold text-white px-6 py-3 rounded-xl font-semibold hover:bg-[#7a1518] transition-colors">
+                ← Back to Home
+              </a>
+            </div>
+          } />
+        </Routes>
+      </MainLayout>
+    </div>
+  );
+}
+
+export default App;
