@@ -36,52 +36,49 @@ export function Admissions() {
 
     return (
         <div ref={ref} className="w-full bg-brand-light">
-            {/* Header */}
-            <section className="bg-brand-navy py-24 text-center px-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-20"></div>
+            <section className="bg-brand-navy section-padding text-center relative overflow-hidden">
+                <div className="absolute inset-0 bg-[url('https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg')] bg-cover bg-center opacity-20"></div>
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/90 to-transparent z-10"></div>
                 <div className="relative z-20 max-w-3xl mx-auto">
-                    <h1 className="text-5xl md:text-6xl font-outfit font-bold text-white mb-4">Admissions</h1>
+                    <h1 className="text-white mb-4 uppercase">Admissions</h1>
                     <p className="text-xl text-brand-gold mb-8">GU TECH is now taking admissions. Join our growing community of innovators and ethical leaders.</p>
                     <Button size="lg" as="a" href="https://alghazaliuniversity.arpl.pk/registration_form.php" target="_blank">Apply Now →</Button>
                 </div>
             </section>
 
             {/* Eligibility */}
-            <section className="py-24 bg-white">
-                <div className="max-w-[1280px] mx-auto px-6">
+            <section className="section-gray">
+                <div className="max-w-[1280px] mx-auto">
                     <div className="text-center mb-16">
                         <h2 className="text-brand-gold font-bold tracking-widest uppercase text-sm mb-3">Requirements</h2>
                         <h3 className="text-4xl font-outfit font-bold text-brand-navy">Eligibility Criteria</h3>
                     </div>
-                    <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                        <div className="bg-brand-light rounded-2xl p-8 border-t-4 border-brand-gold">
-                            <h4 className="text-xl font-outfit font-bold text-brand-navy mb-3">BBA & BS Computer Science</h4>
-                            <p className="text-gray-600">A minimum of <strong>12 years of education</strong> with at least <strong>50%</strong> in Intermediate/A Levels or equivalent is required.</p>
-                            <p className="text-sm text-gray-500 mt-3">Result awaited students are eligible to apply. IBCC equivalence can be in process.</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
+                        <div className="bg-white rounded-xl p-5 sm:p-8 border-t-4 border-brand-gold shadow-sm">
+                            <h4 className="text-lg sm:text-xl font-outfit font-bold text-brand-navy mb-2 sm:mb-3">BBA & BS CS</h4>
+                            <p className="text-gray-600 text-xs sm:text-base leading-relaxed"><strong>12 years education</strong> with min <strong>50%</strong> required.</p>
                         </div>
-                        <div className="bg-brand-navy rounded-2xl p-8 border-t-4 border-brand-gold relative overflow-hidden">
-                            <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-brand-gold/10 rounded-full blur-2xl"></div>
-                            <h4 className="text-xl font-outfit font-bold text-brand-gold mb-3">MS Islamic Banking & Finance</h4>
-                            <p className="text-gray-300">A minimum of <strong>16 years of education</strong> with at least <strong>50% marks</strong> (annual) or <strong>2.00/4.00 CGPA</strong> (semester) in a Bachelor's degree or equivalent is required.</p>
+                        <div className="bg-brand-navy rounded-xl p-5 sm:p-8 border-t-4 border-brand-gold relative overflow-hidden">
+                            <h4 className="text-lg sm:text-xl font-outfit font-bold text-brand-gold mb-2 sm:mb-3">MS IB&F</h4>
+                            <p className="text-white/80 text-xs sm:text-base leading-relaxed"><strong>16 years education</strong> with min <strong>50% (Annual)</strong> or <strong>2.0 CGPA</strong>.</p>
                         </div>
                     </div>
                 </div>
             </section>
 
             {/* Steps */}
-            <section className="py-24 bg-brand-light steps-section">
-                <div className="max-w-[1280px] mx-auto px-6">
+            <section className="section-gray steps-section !bg-brand-light">
+                <div className="max-w-[1280px] mx-auto">
                     <div className="text-center mb-16">
                         <h2 className="text-brand-gold font-bold tracking-widest uppercase text-sm mb-3">How to Apply</h2>
                         <h3 className="text-4xl font-outfit font-bold text-brand-navy">Step-by-Step Guide to Apply</h3>
                     </div>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
                         {steps.map((s) => (
-                            <div key={s.num} className="step-card bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-[box-shadow,transform] duration-300 group">
-                                <div className="text-4xl font-outfit font-bold text-brand-gold/30 mb-4 group-hover:text-brand-gold transition-colors">{s.num}</div>
-                                <h4 className="text-lg font-outfit font-bold text-brand-navy mb-2">{s.title}</h4>
-                                <p className="text-gray-600 text-sm">{s.desc}</p>
+                            <div key={s.num} className="step-card bg-white p-4 sm:p-8 rounded-xl shadow-sm border border-gray-100 group">
+                                <div className="text-2xl sm:text-4xl font-outfit font-bold text-brand-gold/30 mb-2 sm:mb-4 group-hover:text-brand-gold transition-colors">{s.num}</div>
+                                <h4 className="text-sm sm:text-lg font-outfit font-bold text-brand-navy mb-1 sm:mb-2">{s.title}</h4>
+                                <p className="text-gray-500 text-[10px] sm:text-sm leading-tight">{s.desc}</p>
                             </div>
                         ))}
                     </div>
@@ -89,18 +86,18 @@ export function Admissions() {
             </section>
 
             {/* Acceptable Tests */}
-            <section className="py-24 bg-white tests-section">
-                <div className="max-w-[1280px] mx-auto px-6">
+            <section className="section-white tests-section">
+                <div className="max-w-[1280px] mx-auto">
                     <div className="text-center mb-16">
                         <h2 className="text-brand-gold font-bold tracking-widest uppercase text-sm mb-3">Test Requirements</h2>
                         <h3 className="text-4xl font-outfit font-bold text-brand-navy">Acceptable Admission Tests</h3>
                     </div>
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 max-w-5xl mx-auto">
                         {tests.map((t, i) => (
-                            <div key={i} className="test-card bg-brand-light rounded-2xl p-6 border border-gray-100 text-center hover:shadow-lg hover:-translate-y-1 transition-[box-shadow,transform] duration-300">
-                                <div className="text-3xl font-outfit font-bold text-brand-gold mb-2">{t.name}</div>
-                                <p className="text-brand-navy font-medium text-sm mb-1">{t.full}</p>
-                                <p className="text-gray-500 text-xs">{t.note}</p>
+                            <div key={i} className="test-card bg-brand-light rounded-xl p-4 sm:p-6 border border-gray-100 text-center group">
+                                <div className="text-xl sm:text-3xl font-outfit font-bold text-brand-gold mb-1 sm:mb-2">{t.name}</div>
+                                <p className="text-brand-navy font-bold text-[10px] sm:text-sm mb-0.5">{t.full}</p>
+                                <p className="text-gray-500 text-[8px] sm:text-xs">{t.note}</p>
                             </div>
                         ))}
                     </div>

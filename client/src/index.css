@@ -6,21 +6,36 @@
   html {
     scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  /* Rendering Optimization */
+  section {
+  }
+
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+
+  .hero-anim, .stat-item, .faculty-card, .program-card-premium {
+    will-change: transform, opacity;
+  }
+
+  h1 { @apply text-3xl md:text-5xl lg:text-7xl leading-tight font-black; }
+  h2 { @apply text-2xl md:text-4xl lg:text-5xl leading-snug font-bold; }
+  h3 { @apply text-xl md:text-3xl lg:text-4xl font-bold; }
 
   body {
     @apply antialiased text-text-primary bg-brand-light font-inter selection:bg-brand-gold selection:text-white overflow-x-hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-outfit text-brand-navy;
+    font-size: 14px;
+    @screen md {
+      font-size: 16px;
+    }
   }
 }
 
@@ -30,12 +45,41 @@
   }
 
   /* --- Layout Utility --- */
+  .section-padding {
+    @apply py-12 md:py-24 px-6;
+  }
+
   .section-white {
-    @apply bg-white border-b border-gray-100;
+    @apply bg-white border-b border-gray-100 section-padding;
   }
 
   .section-navy {
-    @apply bg-brand-navy text-white;
+    @apply bg-brand-navy text-white section-padding;
+  }
+
+  .section-gray {
+    @apply bg-gray-50 border-b border-gray-100 section-padding;
+  }
+
+  /* --- Premium Academic Utilities --- */
+  .editorial-shadow {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+  }
+
+  .editorial-card {
+    @apply bg-white border border-gray-200 transition-all duration-300;
+  }
+
+  .editorial-card:hover {
+    @apply border-brand-gold editorial-shadow -translate-y-1;
+  }
+
+  .academic-heading {
+    @apply font-outfit font-black tracking-tight text-brand-navy;
+  }
+
+  .academic-divider {
+    @apply w-12 h-1 bg-brand-gold mb-6;
   }
 
 
@@ -71,7 +115,7 @@
 
   /* --- Glassmorphism --- */
   .glass-panel {
-    @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-xl;
+    @apply bg-white/40 backdrop-blur-xl border border-white/30 shadow-2xl;
   }
 
   .glass-card {
@@ -156,14 +200,11 @@
 
 /* Global Section Performance */
 .section-smooth {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 500px;
 }
 
 /* Optimized Image Rendering */
 img {
   image-rendering: -webkit-optimize-contrast;
-  content-visibility: auto;
 }
 
 /* ========================================

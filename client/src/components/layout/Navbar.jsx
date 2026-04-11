@@ -122,20 +122,15 @@ export function Navbar() {
             >
                 <div className="max-w-[1340px] mx-auto px-6 md:px-10 flex justify-between items-center">
 
-                    {/* Logo */}
-                    <Link to="/" className="flex items-center gap-3 group interactive">
-                        <div className={cn(
-                            'w-10 h-10 rounded-lg flex items-center justify-center font-outfit font-black text-sm transition-all duration-300',
-                            isScrolled ? 'bg-brand-navy text-brand-gold' : 'bg-brand-gold text-white'
-                        )}>
-                            GU
-                        </div>
-                        <span className={cn(
-                            'text-xl font-outfit font-bold tracking-tight transition-colors duration-300',
-                            isScrolled ? 'text-brand-navy' : 'text-white'
-                        )}>
-                            GUTECH
-                        </span>
+                    <Link to="/" className="flex items-center gap-3 transition-transform hover:scale-[1.02]">
+                        <img 
+                            src="https://static.wixstatic.com/media/a93df4_ad7f50b2341943628eb8bfedc7a36aaa~mv2.png/v1/fill/w_374,h_132,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/GU%20TECH%20logo%20(Full)-06.png" 
+                            alt="GU TECH Logo" 
+                            className={cn(
+                                "h-12 w-auto transition-all duration-300",
+                                isScrolled ? "" : "brightness-0 invert"
+                            )}
+                        />
                     </Link>
 
                     {/* Desktop Nav */}
@@ -176,18 +171,18 @@ export function Navbar() {
 
                                 {/* Dropdown */}
                                 {link.children && (
-                                    <div className={cn(
-                                        'absolute top-full left-1/2 -translate-x-1/2 w-64 pt-2 overflow-hidden transition-all duration-200 origin-top',
+                                <div className={cn(
+                                    'absolute top-full left-1/2 -translate-x-1/2 w-64 pt-2 overflow-hidden transition-all duration-200 origin-top',
                                         openDropdown === link.name
                                             ? 'opacity-100 scale-100 pointer-events-auto translate-y-0'
                                             : 'opacity-0 scale-95 pointer-events-none -translate-y-2'
                                     )}>
-                                        <div className="glass-panel rounded-2xl shadow-2xl shadow-black/20 overflow-hidden p-2">
+                                        <div className="glass-panel rounded-2xl shadow-2xl shadow-black/20 p-2">
                                             {link.children.map((child) => (
                                                 <Link
                                                     key={child.name}
                                                     to={child.path}
-                                                    className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-white/80 hover:bg-white/10 hover:text-brand-gold font-medium transition-all duration-150 group/item"
+                                                    className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-brand-navy font-bold hover:bg-gray-50 transition-all duration-150 group/item"
                                                 >
                                                     <div className="w-1.5 h-1.5 rounded-full bg-brand-gold/40 group-hover/item:bg-brand-gold transition-colors shrink-0"></div>
                                                     {child.name}
@@ -233,9 +228,12 @@ export function Navbar() {
                 !mobileMenuOpen && 'hidden'
             )}>
                 <div className="flex items-center justify-between p-6 border-b border-gray-100">
-                    <Link to="/" className="flex items-center gap-2">
-                        <div className="w-9 h-9 rounded-lg bg-brand-navy flex items-center justify-center text-brand-gold font-outfit font-black text-sm">GU</div>
-                        <span className="text-brand-navy font-outfit font-bold text-lg">GUTECH</span>
+                    <Link to="/" className="flex items-center">
+                        <img 
+                            src="https://static.wixstatic.com/media/a93df4_ad7f50b2341943628eb8bfedc7a36aaa~mv2.png/v1/fill/w_374,h_132,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/GU%20TECH%20logo%20(Full)-06.png"
+                            alt="GU TECH"
+                            className="h-10 w-auto"
+                        />
                     </Link>
                     <button onClick={() => setMobileMenuOpen(false)} className="p-2 rounded-lg hover:bg-gray-100 text-gray-500 interactive">
                         <X size={20} />

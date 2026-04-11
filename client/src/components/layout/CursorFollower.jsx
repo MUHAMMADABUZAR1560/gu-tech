@@ -13,8 +13,16 @@ export function CursorFollower() {
 
         if (!cursor || !img) return;
 
-        // Check if the device is a touch device
-        if (window.matchMedia("(pointer: coarse)").matches) return;
+        // Strict Mobile Check: Check window width and touch capabilities
+        const isMobileWidth = window.innerWidth <= 1024;
+        const isTouchDevice = 
+            ('ontouchstart' in window) || 
+            (navigator.maxTouchPoints > 0) || 
+            (window.matchMedia("(pointer: coarse)").matches) || 
+            (window.matchMedia("(hover: none)").matches);
+
+        // completely disable on mobile to prevent sticky hovers and performance hit
+        if (isMobileWidth || isTouchDevice) return;
 
         gsap.set(cursor, { xPercent: -50, yPercent: -50, opacity: 0 }); // Hide outer ring too
         gsap.set(img, { xPercent: -50, yPercent: -50, scale: 1, opacity: 0 });

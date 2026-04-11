@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { Target, Eye, Award, Users, BookOpen, HeartHandshake } from 'lucide-react';
 
@@ -26,35 +27,40 @@ export function About() {
     return (
         <div ref={headerRef} className="w-full bg-brand-light">
             {/* Page Header */}
-            <section className="bg-brand-navy py-28 text-center px-6 relative overflow-hidden">
+            <section className="section-navy relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/90 to-transparent z-10"></div>
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-30"></div>
+                <img
+                    src="https://static.wixstatic.com/media/23be4b_3ec27f8c555343c5b7828f9c6e83eb13~mv2.jpg"
+                    alt="GU TECH Library"
+                    referrerPolicy="no-referrer"
+                    className="absolute inset-0 w-full h-full object-cover opacity-30"
+                />
 
-                <div className="relative z-20 max-w-4xl mx-auto">
+                <div className="relative z-20 max-w-4xl mx-auto text-center">
                     <span className="block w-12 h-1 bg-brand-gold rounded-full mx-auto mb-6" />
-                    <h1 className="text-5xl md:text-7xl font-outfit font-black text-white mb-6">About GU TECH</h1>
-                    <p className="text-xl md:text-2xl text-brand-gold font-medium tracking-wide max-w-2xl mx-auto">
-                        Pioneering tomorrow's leaders with innovation, integrity, and divine revelation.
+                    <h1 className="text-white mb-6 uppercase">About GU TECH</h1>
+                    <p className="text-xl md:text-2xl text-brand-gold font-medium tracking-wide max-w-2xl mx-auto uppercase">
+                        Innovation | Integrity | Revelation
                     </p>
                 </div>
             </section>
 
             {/* Intro */}
-            <section className="py-24 bg-white about-content px-6">
+            <section className="section-white about-content">
                 <div className="max-w-[1280px] mx-auto grid lg:grid-cols-2 gap-16 items-center">
                     <div className="reveal-item">
                         <h2 className="text-sm font-bold tracking-widest text-brand-gold uppercase mb-3">Our Identity</h2>
                         <h3 className="text-4xl font-outfit font-black text-brand-navy mb-6">Cutting-edge & Dynamic</h3>
                         <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                            Welcome to GU TECH, a cutting-edge and dynamic institution founded in 2023 in Pakistan. Committed to delivering exceptional education infused with strong moral values, we strive to cultivate inquisitive and brilliant minds.
+                            Welcome to GU TECH, a cutting-edge and dynamic institution founded in 2023 in Pakistan. Committed to delivering exceptional education infused with strong moral values, we strive to cultivate inquisitive and brilliant minds. 
                         </p>
                         <p className="text-gray-600 text-lg leading-relaxed">
-                            Our goal is to empower students to address real-world challenges with a blend of academic excellence and ethical principles. We believe that true success comes from combining technical mastery with human values.
+                            Our goal is to empower students to address real-world challenges with a blend of academic excellence and ethical principles. We are dedicated to nurturing students as skillful professionals and ethical leaders for a better society.
                         </p>
                     </div>
                     <div className="reveal-item relative">
                         <div className="rounded-3xl overflow-hidden shadow-2xl skew-y-1">
-                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1000&auto=format&fit=crop" alt="GU TECH Campus" className="w-full h-[450px] object-cover" />
+                            <img src="https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg" alt="GU TECH Campus" referrerPolicy="no-referrer" loading="lazy" className="w-full h-[450px] object-cover" />
                         </div>
                         <div className="absolute -bottom-6 -left-6 bg-brand-gold p-8 rounded-2xl text-white shadow-xl hidden md:block">
                             <div className="text-4xl font-black font-outfit">Est. 2023</div>
@@ -65,15 +71,15 @@ export function About() {
             </section>
 
             {/* Vision & Mission */}
-            <section className="py-24 bg-brand-navy text-white px-6 overflow-hidden">
+            <section className="section-navy !bg-brand-navy !text-white overflow-hidden">
                 <div className="max-w-[1280px] mx-auto grid md:grid-cols-2 gap-12">
                     <div className="bg-white/5 border border-white/10 p-12 rounded-3xl relative group">
                         <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
                             <Eye size={120} />
                         </div>
                         <Target className="text-brand-gold mb-6" size={48} />
-                        <h2 className="text-4xl font-outfit font-black mb-6">Our Vision</h2>
-                        <p className="text-xl text-gray-300 leading-relaxed">
+                        <h2 className="text-white mb-6 uppercase tracking-tighter">Our Vision</h2>
+                        <p className="text-xl text-gray-300 leading-relaxed italic">
                             "A world led by highly capable professionals with a strong sense of truth, justice and consideration for humanity driven by revelation."
                         </p>
                     </div>
@@ -82,8 +88,8 @@ export function About() {
                             <Award size={120} />
                         </div>
                         <HeartHandshake className="text-brand-navy mb-6" size={48} />
-                        <h2 className="text-4xl font-outfit font-black mb-6">Our Mission</h2>
-                        <p className="text-xl font-medium leading-relaxed">
+                        <h2 className="text-brand-navy mb-6 uppercase tracking-tighter">Our Mission</h2>
+                        <p className="text-xl font-medium leading-relaxed italic">
                             "To nurture exceptional leaders in business, IT, and sciences instilled with strong ethical values and a passion to serve humanity inspired by divine revelation."
                         </p>
                     </div>
@@ -91,22 +97,22 @@ export function About() {
             </section>
 
             {/* Core Values */}
-            <section className="py-24 bg-white px-6 values-grid">
+            <section className="section-white values-grid">
                 <div className="max-w-[1280px] mx-auto">
                     <div className="text-center mb-16">
                         <h2 className="text-brand-gold text-sm font-bold uppercase tracking-widest mb-2">Why GU TECH</h2>
                         <h3 className="text-4xl font-outfit font-black text-brand-navy">Excellence in Every Pillar</h3>
                     </div>
-                    <div className="grid md:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
                         {[
-                            { icon: <Users size={32} />, title: "Distinguished Faculty", desc: "Our faculty is drawn from the world's leading business schools, bringing global expertise to our classrooms." },
-                            { icon: <BookOpen size={32} />, title: "Market-Driven Programs", desc: "Curriculums designed with industry input to ensure students are job-ready from day one." },
-                            { icon: <HeartHandshake size={32} />, title: "Ethical Leadership", desc: "We don't just teach skills; we build character and moral standing for responsible leadership." },
+                            { icon: <Users size={24} />, title: "Elite Faculty", desc: "Expertise from world-leading schools." },
+                            { icon: <BookOpen size={24} />, title: "Market Ready", desc: "Curriculums designed for the job market." },
+                            { icon: <HeartHandshake size={24} />, title: "Values First", desc: "Ethical lead for responsible leadership." },
                         ].map((v, i) => (
-                            <div key={i} className="value-card bg-brand-light p-10 rounded-2xl border border-gray-100 hover:shadow-xl transition-shadow duration-300 group">
-                                <div className="text-brand-gold mb-6 group-hover:scale-110 transition-transform">{v.icon}</div>
-                                <h4 className="text-2xl font-outfit font-bold text-brand-navy mb-4">{v.title}</h4>
-                                <p className="text-gray-600 leading-relaxed">{v.desc}</p>
+                            <div key={i} className="value-card bg-brand-light p-4 sm:p-10 rounded-xl border border-gray-100 group">
+                                <div className="text-brand-gold mb-3 sm:mb-6 group-hover:scale-110 transition-transform">{v.icon}</div>
+                                <h4 className="text-sm sm:text-2xl font-outfit font-bold text-brand-navy mb-1 sm:mb-4">{v.title}</h4>
+                                <p className="text-gray-500 text-[10px] sm:text-base leading-tight">{v.desc}</p>
                             </div>
                         ))}
                     </div>
@@ -114,15 +120,15 @@ export function About() {
             </section>
 
             {/* Final CTA */}
-            <section className="py-24 bg-brand-light border-t border-gray-100 px-6 text-center">
-                <h2 className="text-3xl font-outfit font-black text-brand-navy mb-6">Ready to Experience GU TECH?</h2>
+            <section className="section-padding bg-brand-light border-t border-gray-100 text-center">
+                <h3 className="text-brand-navy mb-6 uppercase tracking-tighter">Ready to Experience GU TECH?</h3>
                 <div className="flex flex-wrap justify-center gap-4">
                     <a href="https://alghazaliuniversity.arpl.pk/registration_form.php" target="_blank" rel="noreferrer">
                         <Button size="lg">Apply Now</Button>
                     </a>
-                    <a href="/faculty">
+                    <Link to="/faculty">
                         <Button variant="outline" size="lg">Meet Our Faculty</Button>
-                    </a>
+                    </Link>
                 </div>
             </section>
         </div>

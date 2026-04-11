@@ -6,13 +6,15 @@ export function ProgramCard({ title, department, description, isNew = false, lin
     const defaultGradient = 'linear-gradient(135deg, #1D1D1B 0%, #991D20 100%)';
 
     return (
-        <div className="program-card-premium group h-full flex flex-col glass-card-safe border-none bg-white/[0.03]">
+        <div className="program-card-premium group h-full flex flex-row sm:flex-col glass-card-safe border-none bg-white/[0.03] overflow-hidden">
             {/* Image area */}
-            <div className="relative h-52 overflow-hidden rounded-t-[1.25rem] border-b border-white/10">
+            <div className="relative w-32 sm:w-full h-full sm:h-52 overflow-hidden shrink-0 border-r sm:border-r-0 sm:border-b border-white/10">
                 {image ? (
                     <img
                         src={image}
                         alt={title}
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                     />
                 ) : (
@@ -22,14 +24,14 @@ export function ProgramCard({ title, department, description, isNew = false, lin
                 {/* Dark overlay on hover reveal */}
                 <div className="absolute inset-0 bg-brand-navy/30 group-hover:bg-brand-navy/15 transition-colors duration-500" />
 
-                {/* Badges */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-                    <span className="flex items-center gap-1.5 bg-brand-navy/60 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20 shadow-md">
-                        <BookOpen size={12} />
+                {/* Badges - Hidden on mobile to save space, shown on sm+ */}
+                <div className="absolute top-2 left-2 right-2 flex items-center justify-between z-10 hidden sm:flex">
+                    <span className="flex items-center gap-1.5 bg-brand-navy/60 backdrop-blur-md text-white text-[10px] sm:text-xs font-semibold px-2 py-1 rounded-full border border-white/20 shadow-md">
+                        <BookOpen size={10} />
                         {department}
                     </span>
                     {isNew && (
-                        <span className="bg-brand-gold text-white text-xs font-black px-3 py-1.5 rounded-full uppercase tracking-wide shadow-md pulse-ring">
+                        <span className="bg-brand-gold text-white text-[10px] font-black px-2 py-1 rounded-full uppercase tracking-wide shadow-md">
                             New
                         </span>
                     )}
@@ -40,23 +42,24 @@ export function ProgramCard({ title, department, description, isNew = false, lin
             </div>
 
             {/* Content */}
-            <div className="flex flex-col flex-grow p-6">
-                <h3 className="text-xl font-outfit font-bold text-brand-navy mb-2 group-hover:text-brand-gold transition-colors duration-200">
+            <div className="flex flex-col flex-grow p-4 sm:p-6 overflow-hidden">
+                <div className="sm:hidden text-[10px] font-bold text-brand-gold uppercase tracking-widest mb-1">{department}</div>
+                <h3 className="text-base sm:text-xl font-outfit font-bold text-brand-navy mb-1 sm:mb-2 group-hover:text-brand-gold transition-colors duration-200 line-clamp-1">
                     {title}
                 </h3>
-                <p className="text-gray-500 text-sm leading-relaxed line-clamp-3">
+                <p className="text-gray-500 text-xs sm:text-sm leading-relaxed line-clamp-2 sm:line-clamp-3">
                     {description}
                 </p>
 
-                <div className="mt-auto pt-4 flex items-center justify-between border-t border-gray-100/50 mt-4">
+                <div className="mt-auto pt-3 flex items-center justify-between border-t border-gray-100/50 mt-3">
                     <Link
                         to={link}
-                        className="inline-flex items-center gap-2 text-brand-navy font-bold text-sm hover:text-brand-gold transition-colors group/link interactive"
+                        className="inline-flex items-center gap-2 text-brand-navy font-bold text-xs sm:text-sm hover:text-brand-gold transition-colors group/link interactive"
                     >
                         Learn More
-                        <ArrowRight size={14} className="group-hover/link:translate-x-1 transition-transform" />
+                        <ArrowRight size={12} className="group-hover/link:translate-x-1 transition-transform" />
                     </Link>
-                    <div className="w-2 h-2 rounded-full bg-green-500" title="Applications Open" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-green-500 hidden sm:block" title="Applications Open" />
                 </div>
             </div>
         </div>

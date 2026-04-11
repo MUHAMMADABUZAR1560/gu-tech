@@ -10,7 +10,7 @@ const programs = [
         description: 'Prepare for industry from the outset, instilling entrepreneurship and innovation. The BSCS program combines strong theoretical skills with practical experience through the IIC.',
         category: 'Undergraduate',
         link: '/programs/cs',
-        image: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=800&auto=format&fit=crop',
+        image: 'https://static.wixstatic.com/media/db6d86_59ce1a4649734e5a953158c89423cbaa~mv2.jpg',
     },
     {
         id: 2,
@@ -19,7 +19,7 @@ const programs = [
         description: 'Market-driven program with C-suite mentorship, tech & Python skills, and on-campus incubation. Develop leadership and financial acumen for the modern business world.',
         category: 'Undergraduate',
         link: '/programs/bba',
-        image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop',
+        image: 'https://static.wixstatic.com/media/a93df4_fda6c418c6da44aeb2257a5f3a38d46e~mv2.png',
     },
     {
         id: 3,
@@ -29,7 +29,7 @@ const programs = [
         category: 'Postgraduate',
         isNew: true,
         link: '/programs/islamic-finance',
-        image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800&auto=format&fit=crop',
+        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
     },
 ];
 

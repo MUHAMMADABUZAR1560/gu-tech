@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ExternalLink } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const projects = [
     {
@@ -11,6 +12,7 @@ const projects = [
         student: 'Ali Khan',
         description: 'A multi-agent drone system utilizing computer vision to map disaster areas and deliver emergency payloads autonomously.',
         color: 'from-blue-600 to-indigo-900',
+        image: 'https://static.wixstatic.com/media/a93df4_6be3a43554194068872f084a1a862a84~mv2.jpg'
     },
     {
         id: 2,
@@ -19,6 +21,7 @@ const projects = [
         student: 'Ayesha Ahmed',
         description: 'Decentralized ledger system for instant, tamper-proof verification of university degrees and certifications.',
         color: 'from-brand-gold to-orange-600',
+        image: 'https://static.wixstatic.com/media/db6d86_59ce1a4649734e5a953158c89423cbaa~mv2.jpg'
     },
     {
         id: 3,
@@ -27,6 +30,7 @@ const projects = [
         student: 'Zainab Qureshi',
         description: 'Web application leveraging historical weather data and machine learning to predict localized agricultural climate impacts.',
         color: 'from-emerald-600 to-teal-900',
+        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg'
     },
     {
         id: 4,
@@ -35,12 +39,14 @@ const projects = [
         student: 'Omar Tariq',
         description: 'Accessible learning management system designed with cognitive accessibility principles and adaptive interfaces.',
         color: 'from-purple-600 to-pink-800',
+        image: 'https://static.wixstatic.com/media/23be4b_3ec27f8c555343c5b7828f9c6e83eb13~mv2.jpg'
     }
 ];
 
 const categories = ['All', 'AI & Robotics', 'Cybersecurity', 'Data Science', 'UX/UI Design'];
 
 export function ProjectShowcase() {
+    const navigate = useNavigate();
     const [activeCategory, setActiveCategory] = useState('All');
     const [hoveredProject, setHoveredProject] = useState(null);
     const containerRef = useRef(null);
@@ -70,7 +76,7 @@ export function ProjectShowcase() {
     }, [activeCategory]); // Re-trigger when category changes
 
     return (
-        <section ref={containerRef} className="py-24 bg-brand-navy text-white relative overflow-hidden">
+        <section ref={containerRef} className="section-navy relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
 
             <div className="max-w-[1280px] mx-auto px-6 relative z-10">
@@ -101,12 +107,16 @@ export function ProjectShowcase() {
                         <div
                             key={project.id}
                             ref={el => cardsRef.current[index] = el}
-                            className={`relative h-[400px] rounded-2xl p-8 flex flex-col justify-end overflow-hidden group interactive will-change-transform transform-gpu`}
+                            className={`relative h-[250px] sm:h-[400px] rounded-2xl p-6 sm:p-8 flex flex-col justify-end overflow-hidden group interactive will-change-transform transform-gpu`}
                             onMouseEnter={() => setHoveredProject(project.id)}
                             onMouseLeave={() => setHoveredProject(null)}
                         >
-                            {/* Background Gradient */}
-                            <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-80 group-hover:opacity-100 transition-opacity duration-500`}></div>
+                            {/* Background Image / Gradient */}
+                            <div 
+                                className={`absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110`}
+                                style={{ backgroundImage: `url(${project.image})` }}
+                            />
+                            <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-60 group-hover:opacity-40 transition-opacity duration-500`}></div>
 
                             <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-500"></div>
 
@@ -116,11 +126,11 @@ export function ProjectShowcase() {
                                     {project.category}
                                 </div>
 
-                                <h4 className="text-2xl md:text-3xl font-outfit font-bold mb-2">
+                                <h4 className="text-xl sm:text-3xl font-outfit font-bold mb-1 sm:mb-2 line-clamp-1">
                                     {project.title}
                                 </h4>
 
-                                <p className="text-gray-200 text-sm mb-6 max-w-md line-clamp-2">
+                                <p className="text-gray-200 text-xs sm:text-sm mb-4 sm:mb-6 max-w-md line-clamp-1 sm:line-clamp-2">
                                     {project.description}
                                 </p>
 
@@ -138,7 +148,10 @@ export function ProjectShowcase() {
                 </div>
 
                 <div className="mt-12 text-center">
-                    <button className="inline-flex items-center gap-2 text-brand-gold hover:text-white font-medium transition-colors group interactive">
+                    <button 
+                        onClick={() => navigate('/projects')}
+                        className="inline-flex items-center gap-2 text-brand-gold hover:text-white font-medium transition-colors group interactive"
+                    >
                         View All Projects
                         <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                     </button>

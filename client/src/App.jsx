@@ -9,6 +9,7 @@ import { CursorFollower } from './components/layout/CursorFollower';
 import { AICampusAssistant } from './components/integrations/AICampusAssistant';
 import { FloatingWhatsApp } from './components/integrations/FloatingWhatsApp';
 
+// Direct imports — no lazy loading to avoid white screen issues
 import { Home } from './pages/Home';
 import { About } from './pages/About';
 import { Programs } from './pages/Programs';
@@ -25,26 +26,20 @@ import { Login } from './pages/Login';
 import { Contact } from './pages/Contact';
 import { Careers } from './pages/Careers';
 import { AdminDashboard } from './pages/AdminDashboard';
+import { Projects } from './pages/Projects';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
 import { TermsOfService } from './pages/TermsOfService';
 
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger);
 
-// Page transition wrapper
-function PageTransition({ children }) {
+// Scroll to top on route change
+function ScrollToTop() {
   const location = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-    const ctx = gsap.context(() => {
-      gsap.fromTo('main', 
-        { opacity: 0, y: 10 }, 
-        { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }
-      );
-    });
-    return () => ctx.revert();
   }, [location.pathname]);
-  return children;
+  return null;
 }
 
 // Wrapper to hide Navbar/Footer for Admin routes
@@ -58,7 +53,7 @@ function MainLayout({ children }) {
     <>
       <Navbar />
       <main className={`flex-grow ${location.pathname !== '/' ? 'pt-20' : ''}`}>
-        <PageTransition>{children}</PageTransition>
+        {children}
       </main>
       <Footer />
       <FloatingWhatsApp />
@@ -71,6 +66,7 @@ function App() {
   return (
     <div className="min-h-screen flex flex-col font-inter bg-brand-light">
       <CursorFollower />
+      <ScrollToTop />
 
       <MainLayout>
         <Routes>
@@ -82,6 +78,7 @@ function App() {
           <Route path="/news/:slug" element={<NewsDetail />} />
           <Route path="/faculty" element={<OurFaculty />} />
           <Route path="/research" element={<InnovationCenter />} />
+          <Route path="/projects" element={<Projects />} />
 
           {/* Programs */}
           <Route path="/programs" element={<Programs />} />

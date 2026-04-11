@@ -51,12 +51,13 @@ export function Footer() {
                         </form>
                     </div>
                     <div className="space-y-6">
-                        <div className="flex items-center gap-2 text-2xl font-outfit font-bold">
-                            <div className="w-8 h-8 bg-brand-gold rounded-sm flex items-center justify-center text-brand-navy">
-                                GU
-                            </div>
-                            <span className="text-white">GUTECH</span>
-                        </div>
+                        <Link to="/" className="inline-block transition-transform hover:scale-[1.02]">
+                            <img 
+                                src="https://static.wixstatic.com/media/a93df4_ad7f50b2341943628eb8bfedc7a36aaa~mv2.png/v1/fill/w_374,h_132,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/GU%20TECH%20logo%20(Full)-06.png" 
+                                alt="GU TECH Logo" 
+                                className="h-14 w-auto brightness-0 invert"
+                            />
+                        </Link>
                         <p className="text-gray-400 text-sm leading-relaxed">
                             Ghazali University School of Technology. Nurturing skillful professionals and ethical leadership which drives meaningful socio-economic impact.
                         </p>
