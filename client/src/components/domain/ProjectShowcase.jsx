@@ -119,13 +119,15 @@ export function ProjectShowcase() {
                                 className={`absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110`}
                                 style={{ backgroundImage: `url(${project.image})` }}
                             />
-                            <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-60 group-hover:opacity-40 transition-opacity duration-500`}></div>
+                            {/* Red Tint Overlay */}
+                            <div className="absolute inset-0 bg-gradient-to-br from-red-950/40 to-transparent group-hover:opacity-70 transition-opacity duration-500"></div>
 
-                            <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-500"></div>
+                            {/* Base Darkening (Lowered for visibility) */}
+                            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-500"></div>
 
                             {/* Content */}
                             <div className="relative z-10 transform translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
-                                <div className="bg-white/10 w-fit px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-4 border border-white/20">
+                                <div className="bg-red-600/20 backdrop-blur-sm w-fit px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-4 border border-white/20">
                                     {project.category}
                                 </div>
 

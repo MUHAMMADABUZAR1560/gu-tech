@@ -143,9 +143,9 @@ export function Projects() {
                                     alt={project.title} 
                                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                                 />
-                                <div className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60`}></div>
+                                <div className={`absolute inset-0 bg-gradient-to-t from-red-950/60 via-red-900/20 to-transparent opacity-40 group-hover:opacity-60 transition-opacity duration-500`}></div>
                                 <div className="absolute bottom-4 left-4">
-                                    <span className="bg-brand-gold text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded">
+                                    <span className="bg-red-700/80 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded">
                                         {project.category}
                                     </span>
                                 </div>
