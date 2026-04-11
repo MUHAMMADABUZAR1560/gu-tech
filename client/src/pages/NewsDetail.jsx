@@ -81,29 +81,35 @@ export function NewsDetail() {
             });
 
             // Content reveal
-            gsap.from('.article-body > *', {
-                y: 30,
-                opacity: 0,
-                stagger: 0.15,
-                duration: 0.8,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: '.article-body',
-                    start: 'top 85%'
+            gsap.fromTo('.article-body > *', 
+                { y: 30, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    stagger: 0.15,
+                    duration: 0.8,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: '.article-body',
+                        start: 'top 85%'
+                    }
                 }
-            });
+            );
 
             // Scrolly-telling image reveal
-            gsap.from('.reveal-image', {
-                scale: 0.9,
-                opacity: 0,
-                duration: 1,
-                scrollTrigger: {
-                    trigger: '.reveal-image',
-                    start: 'top 80%',
-                    scrub: 1
+            gsap.fromTo('.reveal-image', 
+                { scale: 0.9, opacity: 0 },
+                {
+                    scale: 1,
+                    opacity: 1,
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: '.reveal-image',
+                        start: 'top 80%',
+                        scrub: 1
+                    }
                 }
-            });
+            );
         }, containerRef);
 
         return () => ctx.revert();

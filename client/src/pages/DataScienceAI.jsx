@@ -27,7 +27,7 @@ export function DataScienceAI() {
         <div ref={heroRef} className="w-full bg-brand-light">
 
             {/* ── Hero ── */}
-            <section className="relative pt-28 md:pt-36 pb-16 md:pb-24 px-4 md:px-6 bg-brand-navy overflow-hidden">
+            <section className="section-navy relative pt-28 md:pt-36 overflow-hidden">
                 <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "linear-gradient(#C5A059 1px, transparent 1px), linear-gradient(90deg, #C5A059 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
                 <div className="absolute top-0 right-0 w-[400px] h-[400px] md:w-[600px] md:h-[600px] bg-brand-gold/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
 
@@ -71,7 +71,7 @@ export function DataScienceAI() {
             </section>
 
             {/* ── Why GUTECH ── */}
-            <section className="py-16 md:py-24 features-section bg-white px-4 md:px-6">
+            <section className="section-white features-section">
                 <div className="max-w-[1280px] mx-auto">
                     <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
                         <h2 className="text-2xl md:text-3xl lg:text-4xl font-outfit font-bold text-brand-navy mb-4 md:mb-6">Why Choose GUTECH for AI?</h2>
@@ -98,7 +98,7 @@ export function DataScienceAI() {
             </section>
 
             {/* ── Curriculum ── */}
-            <section className="py-16 md:py-24 bg-brand-light px-4 md:px-6 curriculum-section">
+            <section className="section-padding bg-brand-light border-t border-gray-100 curriculum-section">
                 <div className="max-w-[1280px] mx-auto">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-16 gap-4">
                         <div>
@@ -131,7 +131,7 @@ export function DataScienceAI() {
             </section>
 
             {/* ── CTA ── */}
-            <section className="py-16 md:py-24 bg-brand-navy text-white text-center px-4 md:px-6 relative overflow-hidden">
+            <section className="section-navy text-center relative overflow-hidden">
                 <div className="absolute inset-0 bg-brand-gold/5" />
                 <div className="relative z-10 max-w-3xl mx-auto">
                     <h2 className="text-3xl md:text-4xl lg:text-5xl font-outfit font-bold mb-4 md:mb-6">Ready to Lead in AI?</h2>

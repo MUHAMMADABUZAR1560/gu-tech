@@ -38,5 +38,11 @@ export default {
       }
     },
   },
-  plugins: [],
+  plugins: [
+    function({ addVariant }) {
+        // Enforce a strict minimum width and native hover support requirement on all tailwind hover variants
+        addVariant('hover', '@media (hover: hover) and (min-width: 768px) { &:hover }');
+        addVariant('group-hover', '@media (hover: hover) and (min-width: 768px) { :merge(.group):hover & }');
+    }
+  ],
 }

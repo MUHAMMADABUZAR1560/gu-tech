@@ -1,0 +1,13 @@
+{
+  "name": "gutech-website",
+  "version": "1.0.0",
+  "description": "GU Tech Website - Unified Repository",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix client\" \"npm run server\"",
+    "client": "npm run dev --prefix client",
+    "server": "npm run dev --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

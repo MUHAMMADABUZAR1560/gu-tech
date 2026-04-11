@@ -29,21 +29,27 @@ export function Login() {
     useEffect(() => {
         // Entrance animation
         const ctx = gsap.context(() => {
-            gsap.from('.login-card', {
-                y: 40,
-                opacity: 0,
-                duration: 1,
-                ease: 'power3.out'
-            });
+            gsap.fromTo('.login-card', 
+                { y: 40, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 1,
+                    ease: 'power3.out'
+                }
+            );
             
-            gsap.from('.login-elements > *', {
-                y: 20,
-                opacity: 0,
-                stagger: 0.1,
-                duration: 0.8,
-                delay: 0.3,
-                ease: 'power2.out'
-            });
+            gsap.fromTo('.login-elements > *', 
+                { y: 20, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    stagger: 0.1,
+                    duration: 0.8,
+                    delay: 0.3,
+                    ease: 'power2.out'
+                }
+            );
 
             // Animated background elements
             gsap.to('.bg-blob', {

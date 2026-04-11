@@ -70,8 +70,10 @@
     @apply bg-white border border-gray-200 transition-all duration-300;
   }
 
-  .editorial-card:hover {
-    @apply border-brand-gold editorial-shadow -translate-y-1;
+  @media (hover: hover) {
+    .editorial-card:hover {
+      @apply border-brand-gold editorial-shadow -translate-y-1;
+    }
   }
 
   .academic-heading {
@@ -103,9 +105,11 @@
     transition: box-shadow 0.3s ease, transform 0.3s ease;
   }
 
-  .card-glow:hover {
-    box-shadow: 0 20px 60px -10px rgba(153, 29, 32, 0.18);
-    transform: translateY(-6px);
+  @media (hover: hover) {
+    .card-glow:hover {
+      box-shadow: 0 20px 60px -10px rgba(153, 29, 32, 0.18);
+      transform: translateY(-6px);
+    }
   }
 
   /* --- Red accent line --- */
@@ -160,9 +164,11 @@
     opacity: 0;
   }
 
-  .shine-effect:hover::after {
-    left: 100%;
-    opacity: 1;
+  @media (hover: hover) {
+    .shine-effect:hover::after {
+      left: 100%;
+      opacity: 1;
+    }
   }
 
   /* Optimized Ambient Glow */
@@ -230,9 +236,14 @@ img {
   transition: width 0.3s ease;
 }
 
-.navbar-link:hover::after,
 .navbar-link.active::after {
   width: 100%;
+}
+
+@media (hover: hover) {
+  .navbar-link:hover::after {
+    width: 100%;
+  }
 }
 
 /* ========================================
@@ -314,14 +325,16 @@ img {
   z-index: 0;
 }
 
-.program-card-premium:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 30px 60px -12px rgba(153, 29, 32, 0.18), 0 0 0 1px rgba(153, 29, 32, 0.15);
-  border-color: rgba(153, 29, 32, 0.3);
-}
+@media (hover: hover) {
+  .program-card-premium:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px -12px rgba(153, 29, 32, 0.18), 0 0 0 1px rgba(153, 29, 32, 0.15);
+    border-color: rgba(153, 29, 32, 0.3);
+  }
 
-.program-card-premium:hover::before {
-  opacity: 1;
+  .program-card-premium:hover::before {
+    opacity: 1;
+  }
 }
 
 /* Shimmer loader animation */

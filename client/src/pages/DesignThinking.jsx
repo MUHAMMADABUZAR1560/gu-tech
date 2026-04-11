@@ -11,18 +11,18 @@ export function DesignThinking() {
 
     useEffect(() => {
         let ctx = gsap.context(() => {
-            gsap.from('.hero-badge',  { y: 20, opacity: 0, duration: 0.6, ease: 'power3.out', delay: 0.2 });
-            gsap.from('.hero-title',  { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out', delay: 0.4 });
-            gsap.from('.hero-desc',   { y: 20, opacity: 0, duration: 0.8, ease: 'power3.out', delay: 0.6 });
+            gsap.fromTo('.hero-badge', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', delay: 0.2 });
+            gsap.fromTo('.hero-title', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 0.4 });
+            gsap.fromTo('.hero-desc',  { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 0.6 });
 
-            gsap.from('.process-step', {
-                y: 40, opacity: 0, stagger: 0.12, duration: 0.8,
-                scrollTrigger: { trigger: '.process-section', start: 'top 75%' }
-            });
-            gsap.from('.resource-card', {
-                scale: 0.95, opacity: 0, stagger: 0.1, duration: 0.6, ease: 'back.out(1.2)',
-                scrollTrigger: { trigger: '.resources-grid', start: 'top 80%' }
-            });
+            gsap.fromTo('.process-step', 
+                { y: 40, opacity: 0 },
+                { y: 0, opacity: 1, stagger: 0.12, duration: 0.8, scrollTrigger: { trigger: '.process-section', start: 'top 75%' } }
+            );
+            gsap.fromTo('.resource-card', 
+                { scale: 0.95, opacity: 0 },
+                { scale: 1, opacity: 1, stagger: 0.1, duration: 0.6, ease: 'back.out(1.2)', scrollTrigger: { trigger: '.resources-grid', start: 'top 80%' } }
+            );
         }, containerRef);
         return () => ctx.revert();
     }, []);
@@ -46,7 +46,7 @@ export function DesignThinking() {
         <div ref={containerRef} className="w-full bg-brand-light min-h-screen">
 
             {/* ── Hero ── */}
-            <section className="relative pt-28 md:pt-36 pb-16 md:pb-24 px-4 md:px-6 bg-brand-navy overflow-hidden">
+            <section className="section-navy relative pt-28 md:pt-36 overflow-hidden">
                 <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(#C5A059 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
                 <div className="absolute top-1/4 right-0 w-[350px] h-[350px] md:w-[500px] md:h-[500px] bg-brand-gold/20 rounded-full blur-[100px] translate-x-1/2" />
 
@@ -71,7 +71,7 @@ export function DesignThinking() {
             </section>
 
             {/* ── Process ── */}
-            <section className="process-section py-16 md:py-24 px-4 md:px-6 bg-white">
+            <section className="section-white process-section">
                 <div className="max-w-[1280px] mx-auto">
                     <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
                         <h2 className="text-brand-gold font-bold tracking-widest uppercase text-xs md:text-sm mb-2 md:mb-3">Our Methodology</h2>
@@ -95,7 +95,7 @@ export function DesignThinking() {
             </section>
 
             {/* ── Toolkits ── */}
-            <section className="py-16 md:py-24 px-4 md:px-6 bg-brand-light">
+            <section className="section-padding bg-brand-light border-t border-gray-100">
                 <div className="max-w-[1280px] mx-auto">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-16 gap-4">
                         <div>

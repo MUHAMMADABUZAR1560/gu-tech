@@ -5,7 +5,6 @@ import GUTECHCURSOR from '../../assets/GUTECHCURSOR.png';
 export function CursorFollower() {
     const cursorRef = useRef(null);
     const imgRef = useRef(null);
-    const timeoutRef = useRef(null);
 
     useEffect(() => {
         const cursor = cursorRef.current;
@@ -14,7 +13,7 @@ export function CursorFollower() {
         if (!cursor || !img) return;
 
         // Strict Mobile Check: Check window width and touch capabilities
-        const isMobileWidth = window.innerWidth <= 1024;
+        const isMobileWidth = window.innerWidth < 768;
         const isTouchDevice = 
             ('ontouchstart' in window) || 
             (navigator.maxTouchPoints > 0) || 
@@ -44,20 +43,13 @@ export function CursorFollower() {
             yMouse = e.clientY;
 
             // Sudden Appearance
-            gsap.set([img, cursor], { opacity: 1 });
+            gsap.to([img, cursor], { opacity: 1, duration: 0.2, overwrite: "auto" });
 
             // Fast follow
             xToImg(xMouse);
             yToImg(yMouse);
             xToCursor(xMouse);
             yToCursor(yMouse);
-
-            // Clear previous timeout and set new one to detect "stop"
-            if (timeoutRef.current) clearTimeout(timeoutRef.current);
-            timeoutRef.current = setTimeout(() => {
-                // Instant/Sudden Disappearance
-                gsap.set([img, cursor], { opacity: 0 });
-            }, 80); // Sensitive stop detection
         };
 
         const addHoverEffect = () => {
@@ -70,7 +62,12 @@ export function CursorFollower() {
             gsap.to(cursor, { scale: 1, borderColor: 'rgba(197, 160, 89, 0.3)', duration: 0.25 });
         };
 
+        const onMouseLeaveWindow = () => {
+             gsap.to([img, cursor], { opacity: 0, duration: 0.2 });
+        };
+
         window.addEventListener('mousemove', onMouseMove);
+        document.documentElement.addEventListener('mouseleave', onMouseLeaveWindow);
 
         const links = document.querySelectorAll('a, button, input, textarea, select, .interactive, [role="button"]');
         links.forEach(link => {
@@ -81,7 +78,7 @@ export function CursorFollower() {
         return () => {
             ctx.revert();
             window.removeEventListener('mousemove', onMouseMove);
-            if (timeoutRef.current) clearTimeout(timeoutRef.current);
+            document.documentElement.removeEventListener('mouseleave', onMouseLeaveWindow);
             links.forEach(link => {
                 link.removeEventListener('mouseenter', addHoverEffect);
                 link.removeEventListener('mouseleave', removeHoverEffect);
@@ -93,11 +90,11 @@ export function CursorFollower() {
         <>
             <div
                 ref={cursorRef}
-                className="fixed top-0 left-0 w-16 h-16 border border-brand-gold/30 rounded-full pointer-events-none z-[9999] hidden md:block"
+                className="fixed top-0 left-0 w-16 h-16 border border-brand-gold/30 rounded-full pointer-events-none z-[9999] opacity-0 hidden md:block"
             />
             <div
                 ref={imgRef}
-                className="fixed top-0 left-0 w-24 h-24 pointer-events-none z-[9999] hidden md:block"
+                className="fixed top-0 left-0 w-24 h-24 pointer-events-none z-[9999] opacity-0 hidden md:block"
             >
                 <img src={GUTECHCURSOR} alt="GU TECH Cursor" className="w-full h-full object-contain" />
             </div>

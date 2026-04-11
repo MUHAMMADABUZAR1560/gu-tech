@@ -59,17 +59,20 @@ export function ProjectShowcase() {
     useEffect(() => {
         // Reveal animation on scroll
         const ctx = gsap.context(() => {
-            gsap.from(cardsRef.current, {
-                y: 60,
-                opacity: 0,
-                stagger: 0.1,
-                duration: 0.8,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: containerRef.current,
-                    start: 'top 80%',
+            gsap.fromTo(cardsRef.current, 
+                { y: 60, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    stagger: 0.1,
+                    duration: 0.8,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: containerRef.current,
+                        start: 'top 80%',
+                    }
                 }
-            });
+            );
         }, containerRef);
 
         return () => ctx.revert();
