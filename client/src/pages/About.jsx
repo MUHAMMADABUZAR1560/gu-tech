@@ -27,7 +27,7 @@ export function About() {
     return (
         <div ref={headerRef} className="w-full bg-brand-light">
             {/* Page Header */}
-            <section className="section-navy relative overflow-hidden bg-pattern-circles-white">
+            <section className="section-navy relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/90 to-transparent z-10"></div>
                 <img
                     src="https://static.wixstatic.com/media/23be4b_3ec27f8c555343c5b7828f9c6e83eb13~mv2.jpg"
@@ -46,7 +46,7 @@ export function About() {
             </section>
 
             {/* Intro */}
-            <section className="section-white about-content bg-pattern-circles-left">
+            <section className="section-white about-content">
                 <div className="max-w-[1280px] mx-auto grid lg:grid-cols-2 gap-16 items-center">
                     <div className="reveal-item">
                         <h2 className="text-sm font-bold tracking-widest text-brand-gold uppercase mb-3">Our Identity</h2>
@@ -71,7 +71,7 @@ export function About() {
             </section>
 
             {/* Vision & Mission */}
-            <section className="section-navy !bg-brand-navy !text-white overflow-hidden bg-pattern-circles-white">
+            <section className="section-navy !bg-brand-navy !text-white overflow-hidden">
                 <div className="max-w-[1280px] mx-auto grid md:grid-cols-2 gap-12">
                     <div className="bg-white/5 border border-white/10 p-12 rounded-3xl relative group">
                         <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
@@ -97,7 +97,7 @@ export function About() {
             </section>
 
             {/* Core Values */}
-            <section className="section-white values-grid bg-pattern-circles">
+            <section className="section-white values-grid">
                 <div className="max-w-[1280px] mx-auto">
                     <div className="text-center mb-16">
                         <h2 className="text-brand-gold text-sm font-bold uppercase tracking-widest mb-2">Why GU TECH</h2>

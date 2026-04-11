@@ -8,6 +8,7 @@ import { Footer } from './components/layout/Footer';
 import { CursorFollower } from './components/layout/CursorFollower';
 import { AICampusAssistant } from './components/integrations/AICampusAssistant';
 import { FloatingWhatsApp } from './components/integrations/FloatingWhatsApp';
+import { BackgroundPatterns } from './components/layout/BackgroundPatterns';
 
 // Direct imports — no lazy loading to avoid white screen issues
 import { Home } from './pages/Home';
@@ -54,7 +55,8 @@ function MainLayout({ children }) {
   return (
     <>
       <Navbar />
-      <main className={`flex-grow ${location.pathname !== '/' ? 'pt-20' : ''}`}>
+      <main className={`flex-grow relative ${location.pathname !== '/' ? 'pt-20' : ''}`}>
+        <BackgroundPatterns />
         {children}
       </main>
       <Footer />
