@@ -197,7 +197,7 @@ export function Home() {
             </section>
 
             {/* ═══════════════════════════════ ABOUT TEASER (Editorial Layout) ═══════════════════════════════ */}
-            <section className="about-section about-section bg-white overflow-hidden section-padding">
+            <section className="about-section bg-white overflow-hidden section-padding bg-pattern-circles-left">
                 <div className="max-w-[1340px] mx-auto">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                         <div className="about-anim order-2 lg:order-1">
@@ -239,7 +239,7 @@ export function Home() {
             </section>
 
             {/* ═══════════════════════════════ PROGRAMS (Academic Grid) ═══════════════════════════════ */}
-            <section className="programs-section section-gray">
+            <section className="programs-section section-gray bg-pattern-circles">
                 <div className="max-w-[1340px] mx-auto">
                     <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
                         <div>
@@ -285,7 +285,7 @@ export function Home() {
             </section>
 
             {/* ═══════════════════════════════ WHY GUTECH (Pillars of Excellence) ═══════════════════════════════ */}
-            <section className="why-section section-padding bg-brand-navy relative">
+            <section className="why-section section-padding bg-brand-navy relative bg-pattern-circles-white">
                 <div className="max-w-[1340px] mx-auto relative z-10">
                     <div className="mb-12 sm:mb-20">
                         <div className="w-12 h-1 bg-white mb-6" />
@@ -318,7 +318,7 @@ export function Home() {
             <ProjectShowcase />
 
             {/* ═══════════════════════════════ LATEST NEWS (Editorial Layout) ═══════════════════════════════ */}
-            <section className="section-white">
+            <section className="section-white bg-pattern-circles-left">
                 <div className="max-w-[1340px] mx-auto">
                     <div className="flex items-end justify-between mb-16">
                         <div>
