@@ -20,6 +20,8 @@ import { Admissions } from './pages/Admissions';
 import { FeeStructure } from './pages/FeeStructure';
 import { OurFaculty } from './pages/OurFaculty';
 import { InnovationCenter } from './pages/InnovationCenter';
+import { DataScienceAI } from './pages/DataScienceAI';
+import { DesignThinking } from './pages/DesignThinking';
 import { News } from './pages/News';
 import { NewsDetail } from './pages/NewsDetail';
 import { Login } from './pages/Login';
@@ -78,6 +80,7 @@ function App() {
           <Route path="/news/:slug" element={<NewsDetail />} />
           <Route path="/faculty" element={<OurFaculty />} />
           <Route path="/research" element={<InnovationCenter />} />
+          <Route path="/design-thinking" element={<DesignThinking />} />
           <Route path="/projects" element={<Projects />} />
 
           {/* Programs */}
@@ -85,6 +88,7 @@ function App() {
           <Route path="/programs/cs" element={<BSComputerScience />} />
           <Route path="/programs/bba" element={<BBA />} />
           <Route path="/programs/islamic-finance" element={<IslamicBanking />} />
+          <Route path="/programs/data-science-ai" element={<DataScienceAI />} />
 
           {/* Admissions */}
           <Route path="/admissions" element={<Admissions />} />

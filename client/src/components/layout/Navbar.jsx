@@ -24,6 +24,7 @@ const navLinks = [
             { name: 'BS Computer Science', path: '/programs/cs' },
             { name: 'BBA (Hons)', path: '/programs/bba' },
             { name: 'MS Islamic Banking & Finance', path: '/programs/islamic-finance' },
+            { name: 'MS Data Science & AI', path: '/programs/data-science-ai' },
         ]
     },
     {
@@ -34,7 +35,14 @@ const navLinks = [
             { name: 'Fee Structure', path: '/fee-structure' },
         ]
     },
-    { name: 'Research', path: '/research' },
+    {
+        name: 'Research',
+        path: '/research',
+        children: [
+            { name: 'Innovation Center', path: '/research' },
+            { name: 'Design Thinking Hub', path: '/design-thinking' },
+        ]
+    },
     { name: 'News', path: '/news' },
 ];
 
