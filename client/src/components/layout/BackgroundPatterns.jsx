@@ -3,14 +3,14 @@ import React from 'react';
 export function BackgroundPatterns() {
     return (
         <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
-            {/* 45% Scaled Pattern - Precisely sized per user request */}
+            {/* 45% Scaled Pattern - Optimized Visibility for Light/Dark Sections */}
             <svg 
-                className="absolute -right-[5%] top-[15%] w-[45%] h-auto opacity-[0.08] text-slate-300" 
+                className="absolute -right-[5%] top-[15%] w-[45%] h-auto opacity-[0.18] text-gray-400" 
                 viewBox="0 0 1000 1000" 
                 fill="none" 
                 xmlns="http://www.w3.org/2000/svg"
             >
-                {/* Tighter Concentric rings - scaled for 45% width */}
+                {/* Tighter Concentric rings - scaled for high visibility */}
                 <circle cx="1000" cy="500" r="100" stroke="currentColor" strokeWidth="1.5" />
                 <circle cx="1000" cy="500" r="180" stroke="currentColor" strokeWidth="20" strokeDasharray="1 35" strokeLinecap="round" />
                 <circle cx="1000" cy="500" r="260" stroke="currentColor" strokeWidth="3" />
@@ -21,9 +21,9 @@ export function BackgroundPatterns() {
                 <circle cx="1000" cy="500" r="840" stroke="currentColor" strokeWidth="32" strokeDasharray="1 80" strokeLinecap="round" />
             </svg>
 
-            {/* Scaled-down left pattern */}
+            {/* Scaled-down left pattern - increased contrast */}
             <svg 
-                className="absolute -left-[5%] bottom-[15%] w-[35%] h-auto opacity-[0.06] text-slate-300" 
+                className="absolute -left-[5%] bottom-[15%] w-[35%] h-auto opacity-[0.12] text-gray-400" 
                 viewBox="0 0 1000 1000" 
                 fill="none" 
                 xmlns="http://www.w3.org/2000/svg"
