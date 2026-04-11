@@ -3,33 +3,33 @@ import React from 'react';
 export function BackgroundPatterns() {
     return (
         <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
-            {/* Ultra-Pronounced "Blob-Dot" Pattern - Perfect Screenshot Match */}
+            {/* Scaled-down Refined "Blob-Dot" Pattern - Precise Sample Proportion */}
             <svg 
-                className="absolute -right-[20%] top-[10%] w-[110%] h-auto opacity-[0.14] text-slate-300" 
+                className="absolute -right-[10%] top-[15%] w-[60%] h-auto opacity-[0.08] text-slate-300" 
                 viewBox="0 0 1000 1000" 
                 fill="none" 
                 xmlns="http://www.w3.org/2000/svg"
             >
-                {/* Concentric rings with very large, blobby dots */}
-                <circle cx="1000" cy="500" r="150" stroke="currentColor" strokeWidth="6" />
-                <circle cx="1000" cy="500" r="280" stroke="currentColor" strokeWidth="55" strokeDasharray="1 60" strokeLinecap="round" />
-                <circle cx="1000" cy="500" r="410" stroke="currentColor" strokeWidth="10" />
-                <circle cx="1000" cy="500" r="540" stroke="currentColor" strokeWidth="65" strokeDasharray="1 85" strokeLinecap="round" />
-                <circle cx="1000" cy="500" r="670" stroke="currentColor" strokeWidth="15" strokeDasharray="0" />
-                <circle cx="1000" cy="500" r="800" stroke="currentColor" strokeWidth="75" strokeDasharray="1 110" strokeLinecap="round" />
-                <circle cx="1000" cy="500" r="930" stroke="currentColor" strokeWidth="20" />
-                <circle cx="1000" cy="500" r="1060" stroke="currentColor" strokeWidth="85" strokeDasharray="1 140" strokeLinecap="round" />
+                {/* Tighter Concentric rings with accurately scaled dots */}
+                <circle cx="1000" cy="500" r="100" stroke="currentColor" strokeWidth="2" />
+                <circle cx="1000" cy="500" r="180" stroke="currentColor" strokeWidth="25" strokeDasharray="1 40" strokeLinecap="round" />
+                <circle cx="1000" cy="500" r="260" stroke="currentColor" strokeWidth="4" />
+                <circle cx="1000" cy="500" r="360" stroke="currentColor" strokeWidth="30" strokeDasharray="1 55" strokeLinecap="round" />
+                <circle cx="1000" cy="500" r="460" stroke="currentColor" strokeWidth="6" />
+                <circle cx="1000" cy="500" r="580" stroke="currentColor" strokeWidth="35" strokeDasharray="1 70" strokeLinecap="round" />
+                <circle cx="1000" cy="500" r="700" stroke="currentColor" strokeWidth="8" />
+                <circle cx="1000" cy="500" r="840" stroke="currentColor" strokeWidth="40" strokeDasharray="1 90" strokeLinecap="round" />
             </svg>
 
-            {/* Mirror Left Pattern - Large Blobs */}
+            {/* Subtly scaled left pattern */}
             <svg 
-                className="absolute -left-[15%] bottom-[5%] w-[70%] h-auto opacity-[0.1] text-slate-300" 
+                className="absolute -left-[10%] bottom-[10%] w-[45%] h-auto opacity-[0.06] text-slate-300" 
                 viewBox="0 0 1000 1000" 
                 fill="none" 
                 xmlns="http://www.w3.org/2000/svg"
             >
-                <circle cx="0" cy="1000" r="450" stroke="currentColor" strokeWidth="70" strokeDasharray="1 90" strokeLinecap="round" />
-                <circle cx="0" cy="1000" r="850" stroke="currentColor" strokeWidth="85" strokeDasharray="1 130" strokeLinecap="round" />
+                <circle cx="0" cy="1000" r="300" stroke="currentColor" strokeWidth="30" strokeDasharray="1 50" strokeLinecap="round" />
+                <circle cx="0" cy="1000" r="550" stroke="currentColor" strokeWidth="40" strokeDasharray="1 80" strokeLinecap="round" />
             </svg>
         </div>
     );
