@@ -50,7 +50,7 @@ How can I help you today?`
         setIsTyping(true);
 
         try {
-            const response = await axios.post('http://localhost:5000/api/chatbot/message', { message: userMessage });
+            const response = await axios.post('/api/chatbot/message', { message: userMessage });
             setMessages(prev => [...prev, { sender: 'bot', text: response.data.reply }]);
         } catch (error) {
             console.error('Chat error:', error);
