@@ -16,7 +16,7 @@ export function Login() {
     useEffect(() => {
         const fetchSettings = async () => {
             try {
-                const res = await fetch('http://localhost:5000/api/inquiries/settings');
+                const res = await fetch('/api/inquiries/settings');
                 const data = await res.json();
                 if (data.success) setSettings(data.data);
             } catch (err) {

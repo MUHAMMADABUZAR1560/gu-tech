@@ -24,7 +24,7 @@ export function Careers() {
     useEffect(() => {
         const fetchVacancies = async () => {
             try {
-                const res = await fetch('http://localhost:5000/api/vacancies');
+                const res = await fetch('/api/vacancies');
                 const data = await res.json();
                 if (data.success) setVacancies(data.data);
             } catch (err) {

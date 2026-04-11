@@ -40,6 +40,137 @@ How can I help you today?`
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, [messages, isTyping]);
 
+    const generateResponse = (message) => {
+        const query = message.toLowerCase().trim();
+
+        // --- 1. INTENT CLASSIFICATION ---
+        let intent = 'FALLBACK';
+
+        const greetingKeywords = ['hi', 'hello', 'hey', 'assalam', 'morning', 'aao', 'salam', 'adaab'];
+        if (greetingKeywords.some(key => query.includes(key))) intent = 'GREETING';
+
+        const admissionKeywords = ['apply', 'admission', 'process', 'requirement', 'eligibility', 'documents', 'how to', 'dakhla', 'apply krein', 'apply kerna', 'process kia hai'];
+        if (admissionKeywords.some(key => query.includes(key))) intent = 'ADMISSION';
+
+        const feeKeywords = ['fee', 'cost', 'charge', 'tuition', 'semester fee', 'pesa', 'kharcha', 'kitne rupaay', 'fee kia hai'];
+        if (feeKeywords.some(key => query.includes(key))) intent = 'FEE';
+
+        const programKeywords = ['course', 'degree', 'program', 'study', 'study what', 'konse programs', 'parhai', 'courses kia hain'];
+        if (programKeywords.some(key => query.includes(key))) intent = 'PROGRAM';
+
+        const scholarshipKeywords = ['scholarship', 'financial aid', 'discount', 'mufat', 'riayat', 'scolership', 'pesay kam'];
+        if (scholarshipKeywords.some(key => query.includes(key))) intent = 'SCHOLARSHIP';
+
+        // --- 2. FAQ MATCHING ---
+        if (query.includes('private') || query.includes('government') || query.includes('sarkari')) {
+            return "GU TECH is a private-sector university focused on industry-driven education. We are registered with the relevant authorities to provide high-quality degree programs.";
+        }
+        if (query.includes('location') || query.includes('kahann hai') || query.includes('address') || (query.includes('where') && query.includes('gutech'))) {
+            return "GU TECH is located in Islamabad, Pakistan. Our campus provides a state-of-the-art learning environment.";
+        }
+        if (query.includes('entry test') || query.includes('test') || query.includes('gsat') || query.includes('paper')) {
+            return "Yes, GU TECH conducts the GSAT entry test. We also accept valid scores from SAT, HEC, or NAT for admission purposes.";
+        }
+        if (query.includes('waiting') || query.includes('result') || query.includes('awaiting')) {
+            return "Yes, students awaiting their intermediate or A-Level results can apply for admission on a provisional basis.";
+        }
+        if (query.includes('hostel') || query.includes('rehaish')) {
+            return "Currently, we offer guidance on nearby independent hostel facilities. Please contact our admissions office for the latest availability and recommendations.";
+        }
+
+        // --- 3. RESPONSE ENGINE ---
+        switch (intent) {
+            case 'GREETING':
+                return `Hello 👋 Welcome to GU TECH University Assistant Bot!
+I can help you with:
+- Admissions
+- Programs (BS CS, BBA, MS IBF)
+- Fee structure
+- Scholarships
+- Eligibility
+- Application process
+
+How can I help you today?`;
+
+            case 'ADMISSION':
+                return `📌 Admission Process at GU TECH:
+
+1. Select your program
+2. Check eligibility
+3. Fill online application form
+4. Submit documents to admissions email
+5. Appear in admission test/interview (if required)
+
+📄 Required Documents:
+- Matric Certificate
+- Intermediate Certificate
+- CNIC / B-Form
+- Equivalence Certificate (if needed)
+
+🎯 Eligibility:
+- BS programs: 12 years education with minimum 50%
+- MS programs: 16 years education with minimum 50% or 2.0 CGPA
+
+Need help with a specific program?`;
+
+            case 'FEE':
+                return `💰 GU TECH Fee Structure:
+
+📌 Application Fee: Rs. 1,000 (non-refundable)
+📌 Admission Fee: Rs. 10,000 (one-time)
+📌 Security Deposit: Rs. 10,000 (refundable)
+
+📌 Tuition Fee per Credit Hour:
+- BS Computer Science: Rs. 16,000
+- BBA / Business Programs: Rs. 14,000
+- MS Islamic Banking & Finance: Rs. 14,000
+
+📌 Additional:
+- Semester exam fee: Rs. 10,000
+
+⚠️ Note: Total semester fee depends on courses taken.
+
+Do you want an estimated total fee for your program?`;
+
+            case 'PROGRAM':
+                return `🎓 GU TECH Programs:
+
+📌 Undergraduate:
+- BS Computer Science
+- BBA (Business Administration)
+
+📌 Graduate:
+- MS Islamic Banking & Finance
+
+📌 Special Features:
+- Industry-focused curriculum
+- “Earn as you learn” model
+- Scholarships available
+
+Which program are you interested in?`;
+
+            case 'SCHOLARSHIP':
+                return `🎓 Scholarships & Financial Aid:
+
+GU TECH offers:
+- Merit-based scholarships
+- Need-based financial assistance
+- Installment payment plans
+
+📌 Special Offer:
+Up to 50% tuition fee reduction (limited seats)
+
+Do you want eligibility details?`;
+
+            default:
+                return `I’m sorry, I don’t have official information for that question right now.
+
+Please contact GU TECH admissions:
+📧 admissions@gutech.edu.pk
+📞 +92 311 4488324`;
+        }
+    };
+
     const handleSend = async (e) => {
         e.preventDefault();
         if (!input.trim()) return;
@@ -49,15 +180,12 @@ How can I help you today?`
         setInput('');
         setIsTyping(true);
 
-        try {
-            const response = await axios.post('/api/chatbot/message', { message: userMessage });
-            setMessages(prev => [...prev, { sender: 'bot', text: response.data.reply }]);
-        } catch (error) {
-            console.error('Chat error:', error);
-            setMessages(prev => [...prev, { sender: 'bot', text: 'I am sorry, there seems to be a connection issue. Please try again later or contact info@gutech.edu.pk.' }]);
-        } finally {
+        // Client-side response generation for 100% reliability
+        setTimeout(() => {
+            const reply = generateResponse(userMessage);
+            setMessages(prev => [...prev, { sender: 'bot', text: reply }]);
             setIsTyping(false);
-        }
+        }, 800);
     };
 
     return (

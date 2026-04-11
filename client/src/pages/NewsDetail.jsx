@@ -21,7 +21,7 @@ export function NewsDetail() {
     useEffect(() => {
         const fetchArticle = async () => {
             try {
-                const res = await fetch(`http://localhost:5000/api/news/slug/${slug}`);
+                const res = await fetch(`/api/news/slug/${slug}`);
                 const data = await res.json();
                 if (data.success) {
                     setArticle(data.data);
@@ -43,7 +43,7 @@ export function NewsDetail() {
         setMessage('');
         
         try {
-            const res = await fetch('http://localhost:5000/api/inquiries/subscribe', {
+            const res = await fetch('/api/inquiries/subscribe', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email })

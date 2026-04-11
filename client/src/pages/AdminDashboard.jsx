@@ -36,10 +36,10 @@ export function AdminDashboard() {
     const fetchData = async () => {
         try {
             const [inqRes, statsRes, settingsRes, newsRes] = await Promise.all([
-                fetch('http://localhost:5000/api/inquiries'),
-                fetch('http://localhost:5000/api/inquiries/stats'),
-                fetch('http://localhost:5000/api/inquiries/settings'),
-                fetch('http://localhost:5000/api/news')
+                fetch('/api/inquiries'),
+                fetch('/api/inquiries/stats'),
+                fetch('/api/inquiries/settings'),
+                fetch('/api/news')
             ]);
 
             const inqData = await inqRes.json();
@@ -78,7 +78,7 @@ export function AdminDashboard() {
 
     const handleUpdateStatus = async (id, newStatus) => {
         try {
-            const res = await fetch(`http://localhost:5000/api/inquiries/${id}`, {
+            const res = await fetch(`/api/inquiries/${id}`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status: newStatus })
@@ -93,7 +93,7 @@ export function AdminDashboard() {
     const handleUpdateSettings = async (updates) => {
         setSettingsSaving(true);
         try {
-            const res = await fetch('http://localhost:5000/api/inquiries/settings', {
+            const res = await fetch('/api/inquiries/settings', {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(updates)
@@ -133,7 +133,7 @@ export function AdminDashboard() {
         if (!confirm('This will migrate all existing news data to the database. Proceed?')) return;
         setNewsLoading(true);
         try {
-            const res = await fetch('http://localhost:5000/api/news/seed', {
+            const res = await fetch('/api/news/seed', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(allNews)
@@ -153,7 +153,7 @@ export function AdminDashboard() {
     const handleDeleteNews = async (id) => {
         if (!confirm('Are you sure you want to delete this article?')) return;
         try {
-            const res = await fetch(`http://localhost:5000/api/news/${id}`, { method: 'DELETE' });
+            const res = await fetch(`/api/news/${id}`, { method: 'DELETE' });
             const data = await res.json();
             if (data.success) fetchData();
         } catch (err) {
@@ -175,8 +175,8 @@ export function AdminDashboard() {
 
         try {
             const url = isEditing && currentArticle?._id
-                ? `http://localhost:5000/api/news/${currentArticle._id}`
-                : 'http://localhost:5000/api/news';
+                ? `/api/news/${currentArticle._id}`
+                : '/api/news';
             const method = isEditing ? 'PUT' : 'POST';
 
             const res = await fetch(url, {

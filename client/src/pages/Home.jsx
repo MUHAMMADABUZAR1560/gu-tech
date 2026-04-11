@@ -74,7 +74,7 @@ export function Home() {
     useEffect(() => {
         const fetchNews = async () => {
             try {
-                const res = await fetch('http://localhost:5000/api/news');
+                const res = await fetch('/api/news');
                 const data = await res.json();
                 if (data.success) {
                     setNews(data.data.slice(0, 3));

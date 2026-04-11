@@ -19,7 +19,7 @@ export function Footer() {
                                 const email = e.target.email.value;
                                 if (!email) return;
                                 try {
-                                    const res = await fetch('http://localhost:5000/api/inquiries/subscribe', {
+                                    const res = await fetch('/api/inquiries/subscribe', {
                                         method: 'POST',
                                         headers: { 'Content-Type': 'application/json' },
                                         body: JSON.stringify({ email })
