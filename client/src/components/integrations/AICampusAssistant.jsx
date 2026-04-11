@@ -7,7 +7,19 @@ import { cn } from '../../utils/cn';
 export function AICampusAssistant() {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState([
-        { sender: 'bot', text: 'Hello! I am GUTECH AI. How can I help you today? Ask me about programs, admissions, or our campus.' }
+        { 
+            sender: 'bot', 
+            text: `Hello 👋 Welcome to GU TECH University Assistant Bot!
+I can help you with:
+- Admissions
+- Programs (BS CS, BBA, MS IBF)
+- Fee structure
+- Scholarships
+- Eligibility
+- Application process
+
+How can I help you today?` 
+        }
     ]);
     const [input, setInput] = useState('');
     const [isTyping, setIsTyping] = useState(false);
@@ -105,7 +117,7 @@ export function AICampusAssistant() {
                                         <Bot size={16} />
                                     </div>
                                 )}
-                                <p className="leading-relaxed">{msg.text}</p>
+                                <p className="leading-relaxed whitespace-pre-wrap">{msg.text}</p>
                             </div>
                         ))}
 
