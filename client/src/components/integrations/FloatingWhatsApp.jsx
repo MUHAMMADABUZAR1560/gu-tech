@@ -1,6 +1,7 @@
 import React from 'react';
+import { cn } from '../../utils/cn';
 
-export function FloatingWhatsApp() {
+export function FloatingWhatsApp({ isVisible }) {
     const phoneNumber = "923000000000"; // GUTECH dummy contact
     const message = encodeURIComponent("Hello! I am visiting the GUTECH website and have an inquiry.");
 
@@ -11,7 +12,10 @@ export function FloatingWhatsApp() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="fixed bottom-24 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 z-50 interactive group"
+            className={cn(
+                "fixed bottom-24 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-500 z-50 interactive group",
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-10 pointer-events-none"
+            )}
             aria-label="Chat on WhatsApp"
         >
             <div className="absolute inset-0 bg-[#25D366] rounded-full opacity-0 group-hover:animate-ping z-0"></div>

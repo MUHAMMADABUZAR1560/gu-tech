@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import axios from 'axios';
 import { cn } from '../../utils/cn';
 
-export function AICampusAssistant() {
+export function AICampusAssistant({ isVisible }) {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState([
         { 
@@ -189,7 +189,10 @@ Please contact GU TECH admissions:
     };
 
     return (
-        <div className="fixed bottom-6 right-6 z-50">
+        <div className={cn(
+            "fixed bottom-6 right-6 z-50 transition-all duration-500",
+            (isVisible || isOpen) ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-10 pointer-events-none"
+        )}>
             {/* Floating Toggle Button */}
             {!isOpen && (
                 <button

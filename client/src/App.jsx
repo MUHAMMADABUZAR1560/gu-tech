@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -10,7 +10,6 @@ import { AICampusAssistant } from './components/integrations/AICampusAssistant';
 import { FloatingWhatsApp } from './components/integrations/FloatingWhatsApp';
 import { BackgroundPatterns } from './components/layout/BackgroundPatterns';
 
-// Direct imports — no lazy loading to avoid white screen issues
 import { Home } from './pages/Home';
 import { About } from './pages/About';
 import { Programs } from './pages/Programs';
@@ -49,6 +48,24 @@ function ScrollToTop() {
 function MainLayout({ children }) {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith('/admin');
+  const [isScrolling, setIsScrolling] = useState(false);
+  const scrollTimeout = useRef(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolling(true);
+      if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
+      scrollTimeout.current = setTimeout(() => {
+        setIsScrolling(false);
+      }, 1500);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+        window.removeEventListener('scroll', handleScroll);
+        if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
+    };
+  }, []);
 
   if (isAdmin) return <>{children}</>;
 
@@ -60,8 +77,8 @@ function MainLayout({ children }) {
         {children}
       </main>
       <Footer />
-      <FloatingWhatsApp />
-      <AICampusAssistant />
+      <FloatingWhatsApp isVisible={isScrolling} />
+      <AICampusAssistant isVisible={isScrolling} />
     </>
   );
 }
