@@ -80,13 +80,15 @@ export function Careers() {
             {/* Filters + Search */}
             <section className="py-10 bg-white border-b border-gray-100 sticky top-20 z-30 shadow-sm">
                 <div className="max-w-[1280px] mx-auto px-6 flex flex-col md:flex-row gap-4 items-center justify-between">
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex gap-2 overflow-x-auto no-scrollbar w-full md:w-auto pb-2 md:pb-0">
                         {departments.map(dep => (
                             <button
                                 key={dep}
                                 onClick={() => setFilter(dep)}
-                                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all ${
-                                    filter === dep ? 'bg-brand-navy text-white' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                                className={`px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-medium whitespace-nowrap transition-all ${
+                                    filter === dep 
+                                    ? 'bg-brand-gold text-white' 
+                                    : 'bg-white border border-gray-200 text-gray-600 hover:border-brand-gold'
                                 }`}
                             >
                                 {dep}

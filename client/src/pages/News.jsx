@@ -70,13 +70,13 @@ export function News() {
 
             {/* Filter Tabs */}
             <section className="bg-white border-b border-gray-100 sticky top-16 z-30 shadow-sm">
-                <div className="max-w-[1340px] mx-auto px-6 md:px-10">
-                    <div className="flex gap-2 py-4 no-scrollbar overflow-x-auto min-w-max">
+                <div className="max-w-[1340px] mx-auto px-4 md:px-10">
+                    <div className="flex gap-2 py-3 md:py-4 no-scrollbar overflow-x-auto">
                         {categories.map(cat => (
                             <button
                                 key={cat}
                                 onClick={() => setActive(cat)}
-                                className={`px-5 py-2 rounded-full text-sm font-bold transition-all ${active === cat
+                                className={`px-4 py-1.5 md:px-5 md:py-2 rounded-full text-xs md:text-sm font-bold whitespace-nowrap transition-all ${active === cat
                                     ? 'bg-brand-gold text-white shadow-md'
                                     : 'text-gray-500 hover:text-brand-navy hover:bg-gray-100 border border-transparent hover:border-gray-200'
                                     }`}

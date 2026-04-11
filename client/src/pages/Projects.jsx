@@ -119,7 +119,7 @@ export function Projects() {
                             <button
                                 key={cat}
                                 onClick={() => setActiveCategory(cat)}
-                                className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
+                                className={`px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-medium whitespace-nowrap transition-all ${
                                     activeCategory === cat 
                                     ? 'bg-brand-gold text-white' 
                                     : 'bg-white border border-gray-200 text-gray-600 hover:border-brand-gold'
