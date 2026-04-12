@@ -7,6 +7,39 @@
 
 export const allNews = [
     {
+        id: 13,
+        slug: 'dr-sajid-bashir-hec-sindh-training',
+        title: "Dr. Sajid Bashir Trains Faculty at HEC Sindh's Workshop",
+        date: 'Dec 19, 2024',
+        category: 'Institutional',
+        excerpt: "Dr. Sajid Bashir, Dean of Management Sciences, conducted a comprehensive training on 'Winning Research Grants' for faculty across Sindh, organized by HEC Sindh.",
+        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        color: 'bg-brand-navy',
+        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">Dr. Sajid Bashir conducted a comprehensive day-long training session titled 'Winning Research Grants: Proposal Writing Excellence'.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">The session was organized by the Higher Education Commission (HEC) Sindh and brought together faculty members from universities across Sindh to enhance their research capabilities and grant acquisition skills.</p>`
+    },
+    {
+        id: 14,
+        slug: 'genomics-opportunities-pharma-workshop',
+        title: "Genomics Opportunities for Pharma in Pakistan Workshop",
+        date: 'Dec 13, 2024',
+        category: 'Research',
+        excerpt: "A specialized workshop at GU TECH explored AI's role in genomic transformation and Pharma R&D, led by Dr. Rauf Ahmed and Dr. Muhammad Shahzad.",
+        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        color: 'bg-purple-600',
+        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">This workshop focused on the intersection of AI, Genomics, and the Pharmaceutical industry in Pakistan.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">Experts discussed how genomic data coupled with AI can revolutionize drug discovery and personalized medicine in the local context.</p>`
+    },
+    {
+        id: 15,
+        slug: 'gu-tech-mentors-programme',
+        title: "Meet Your Mentors: Leadership Excellence at GU TECH",
+        date: 'Dec 2024',
+        category: 'Campus Life',
+        excerpt: "GU TECH introduces its distinguished mentorship panel including Dr. Jawaid Ghani and Dr. Zeeshan Ahmed, bridging the gap between academia and industry.",
+        image: 'https://static.wixstatic.com/media/a93df4_fda6c418c6da44aeb2257a5f3a38d46e~mv2.png',
+        color: 'bg-brand-gold',
+        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">The 'Meet Your Mentors' programme connects students with industry legends.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">Mentors include Dr. Jawaid Abdul Ghani (Pro-Vice Chancellor) and Dr. Zeeshan Ahmed, providing students with unparalleled guidance for their professional journeys.</p>`
+    },
+    {
         id: 1,
         slug: 'center-for-ai-talent-accelerator',
         title: 'Center for AI in Healthcare & Genomics — Talent Accelerator Program',
