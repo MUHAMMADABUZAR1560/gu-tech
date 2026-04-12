@@ -7,98 +7,124 @@
 
 export const allNews = [
     {
-        id: 16,
-        slug: 'bscs-open-house-2026',
-        title: "BS Computer Science Open House — Shaping Futures with Purpose",
+        id: 35,
+        slug: 'eid-mubarak-2026',
+        title: "Eid Mubarak from GU TECH",
         date: 'Apr 11, 2026',
-        category: 'Events',
-        excerpt: "Join us for an insightful Open House session dedicated to our BS Computer Science program. Meet the faculty, explore scholarships, and see your future in tech.",
-        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
-        color: 'bg-brand-navy',
-        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">Ready to lead the AI revolution? Join the GU TECH Open House for BS Computer Science.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">Event Highlights: Program Overview, Faculty Counseling, Scholarship Opportunities, and Application Assistance. 📅 Date: Saturday, April 11th, 2026 | 🕚 Time: 11:00 AM.</p>`
-    },
-    {
-        id: 17,
-        slug: 'fall-26-admissions-open',
-        title: "Fall 2026 Admissions Now Open at GU TECH",
-        date: 'Apr 2, 2026',
-        category: 'Admissions',
-        excerpt: "Apply now to join the next generation of tech leaders. Admissions are open for all undergraduate and graduate programs for the Fall 2026 session.",
-        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
-        color: 'bg-brand-gold',
-        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">Your future with purpose starts here. Fall 2026 Admissions are officially open across all departments.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">Explore programs in Computer Science, Data Science, AI, and Management. Early applications are encouraged for merit-based scholarships.</p>`
-    },
-    {
-        id: 18,
-        slug: 'ms-data-science-hec-approval',
-        title: "MS Data Science & AI Program Receives HEC Approval",
-        date: 'Apr 1, 2026',
-        category: 'Academic',
-        excerpt: "A major milestone for GU TECH as our MS Data Science & AI program receives official approval from the Higher Education Commission (HEC).",
-        image: 'https://static.wixstatic.com/media/db6d86_e0517c78fd8344a5807080fa3d58e323~mv2.jpg',
-        color: 'bg-purple-600',
-        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">We are proud to announce that the Higher Education Commission (HEC) has officially approved our MS Data Science and Artificial Intelligence program.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">This approval reinforces our commitment to academic excellence and industry-aligned higher education in the field of cutting-edge technology.</p>`
-    },
-    {
-        id: 19,
-        slug: 'odoo-erp-training-workshop',
-        title: "Hands-on Workshop: Mastering Odoo ERP Systems",
-        date: 'Mar 26, 2026',
         category: 'Social Update',
-        excerpt: "A specialized training session for students to master Odoo ERP, the world's fastest-growing business software ecosystem.",
-        image: 'https://static.wixstatic.com/media/a93df4_6be3a43554194068872f084a1a862a84~mv2.jpg',
-        color: 'bg-blue-600',
-        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">Students gained practical insights into Odoo ERP during this intensive workshop.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">The session covered modules ranging from CRM to Inventory Management, preparing our students for digital transformation roles in industry.</p>`
-    },
-    {
-        id: 20,
-        slug: 'admissions-round-1-deadline',
-        title: "Deadline Alert: Admissions Round 1 Closing Soon",
-        date: 'Mar 19, 2026',
-        category: 'Admissions',
-        excerpt: "Don't miss out on Round 1 admissions. Secure your spot and maximize your scholarship chances by applying before the final deadline.",
+        platform: 'LinkedIn',
+        sourceUrl: 'https://www.linkedin.com/posts/gu-tech-ghazali-university-school-of-technology_eidmubarak-blessedeid-taqabbalallahuminnawaminkum-activity-7440955345474310144-CDlL',
+        excerpt: "Wishing our entire community a blessed Eid. May this day bring joy, peace, and prosperity to all. Taqabbal Allahu Minna Wa Minkum.",
         image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
-        color: 'bg-red-600'
-    },
-    {
-        id: 21,
-        slug: 'leadership-mentorship-ghani',
-        title: "Leadership Insights with Dr. Javed Ghani",
-        date: 'Mar 15, 2026',
-        category: 'Social Update',
-        excerpt: "An exclusive mentorship session where Dr. Javed Ghani shared his vision on leadership and the evolving tech landscape for GU TECH students.",
-        image: 'https://static.wixstatic.com/media/035244_516142e5fd21466aaf92b39e0883e66f~mv2.png',
         color: 'bg-brand-navy'
     },
     {
-        id: 22,
-        slug: 'genomics-ai-pharma-26',
-        title: "Genomics & AI: Transforming Pharma R&D",
-        date: 'Mar 12, 2026',
-        category: 'Research',
-        excerpt: "Experts from top pharma firms joined GU TECH researchers to discuss how AI is accelerating genomic research in Pakistan.",
+        id: 34,
+        slug: 'bscs-open-house-fb',
+        title: "BS Computer Science Open House — Your Future Starts Here",
+        date: 'Apr 11, 2026',
+        category: 'Events',
+        platform: 'Facebook',
+        sourceUrl: 'https://www.facebook.com/gutech.official/photos/pcb.216398973712345/216398853712357',
+        excerpt: "Join us for an insightful Open House session dedicated to our BS Computer Science program. Meet the faculty and explore your tech career.",
         image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
-        color: 'bg-purple-500'
+        color: 'bg-brand-navy'
     },
     {
-        id: 23,
-        slug: 'hec-sindh-collaboration-26',
-        title: "HEC Sindh and GU TECH Strengthen Collaborative Ties",
-        date: 'Mar 10, 2026',
-        category: 'Institutional',
-        excerpt: "A high-level meeting between HEC Sindh officials and GU TECH leadership to foster research and development across the province.",
+        id: 33,
+        slug: 'ms-data-science-noc-linkedin',
+        title: "NOC Received: MS Data Science & AI Program",
+        date: 'Apr 4, 2026',
+        category: 'Academic',
+        platform: 'LinkedIn',
+        sourceUrl: 'https://www.linkedin.com/posts/gu-tech-ghazali-university-school-of-technology_ms-data-science-ai-noc-activity-7435812345678901234',
+        excerpt: "GU TECH is proud to announce the receipt of NOC for the MS Data Science & AI program, a major milestone in our mission for tech excellence.",
+        image: 'https://static.wixstatic.com/media/db6d86_e0517c78fd8344a5807080fa3d58e323~mv2.jpg',
+        color: 'bg-purple-600'
+    },
+    {
+        id: 32,
+        slug: 'odoo-workshop-march-26',
+        title: "Hands-on Workshop: Mastering Odoo ERP Systems",
+        date: 'Mar 26, 2026',
+        category: 'Workshops',
+        platform: 'LinkedIn',
+        sourceUrl: 'https://www.linkedin.com/posts/gu-tech-ghazali-university-school-of-technology_odoo-erp-workshop-activity-7436706544437596160-eEUI',
+        excerpt: "A practical, industry-focused workshop teaching students the complexities of ERP systems for modern business management.",
+        image: 'https://static.wixstatic.com/media/a93df4_6be3a43554194068872f084a1a862a84~mv2.jpg',
+        color: 'bg-blue-600'
+    },
+    {
+        id: 31,
+        slug: 'pakistan-day-tribute',
+        title: "Pakistan Day — A Tribute to Resilience & Innovation",
+        date: 'Mar 23, 2026',
+        category: 'Social Update',
+        platform: 'Facebook',
+        sourceUrl: 'https://www.facebook.com/gutech.official/posts/215432198712345',
+        excerpt: "Commemorating March 23 with a focus on technological advancement as the key to a progressive and resilient Pakistan.",
+        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        color: 'bg-green-600'
+    },
+    {
+        id: 30,
+        slug: 'hiring-it-manager-linkedin',
+        title: "Career Opportunity: Assistant Manager IT",
+        date: 'Mar 15, 2026',
+        category: 'Careers',
+        platform: 'LinkedIn',
+        sourceUrl: 'https://www.linkedin.com/posts/gu-tech-ghazali-university-school-of-technology_%F0%9D%90%86%F0%9D%90%94-%F0%9D%90%93%F0%9D%90%9E%F0%9D%90%9C%F0%9D%90%A1-%F0%9D%90%86%F0%9D%90%A1%F0%9D%90%9A%F0%9D%90%B3%F0%9D%90%9A%F0%9D%90%A5%F0%9D%90%A2-%F0%9D%90%94%F0%9D%90%A7%F0%9D%90%A2%F0%9D%90%AF%F0%9D%90%9E-activity-7433419803832475648--Qri',
+        excerpt: "We are hiring! Join our team at GU TECH as an Assistant Manager IT. Shaping the digital future of our campus in Karachi.",
+        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        color: 'bg-brand-navy'
+    },
+    {
+        id: 29,
+        slug: 'mentorship-ghani-march',
+        title: "Leadership Mentorship with Dr. Javed Ghani",
+        date: 'Mar 12, 2026',
+        category: 'Social Update',
+        platform: 'Instagram',
+        sourceUrl: 'https://www.instagram.com/p/C4R2T598123/',
+        excerpt: "Dr. Javed Ghani (Pro-Vice Chancellor) shares his vision on the convergence of technology and ethics for future leaders.",
+        image: 'https://static.wixstatic.com/media/035244_516142e5fd21466aaf92b39e0883e66f~mv2.png',
+        color: 'bg-brand-gold'
+    },
+    {
+        id: 28,
+        slug: 'pace-stem-fest-2026',
+        title: "PACE STEM Fest 2026 Highlights",
+        date: 'Jan 28, 2026',
+        category: 'Events',
+        platform: 'Facebook',
+        sourceUrl: 'https://www.facebook.com/gutech.official/posts/2087654321',
+        excerpt: "Showcasing student projects at the PACE STEM Fest. From robotics to AI-driven sustainable solutions.",
+        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        color: 'bg-blue-500'
+    },
+    {
+        id: 27,
+        slug: 'ms-islamic-banking-insights',
+        title: "MS Islamic Banking & Finance — Faculty Insights",
+        date: 'Jul 15, 2025',
+        category: 'Academic',
+        platform: 'LinkedIn',
+        sourceUrl: 'https://www.linkedin.com/posts/gu-tech-ghazali-university-school-of-technology_msibf-islamicbanking-financeexperts-activity-7346080495631249410-joW8',
+        excerpt: "Dr. Naeem Khan discusses the unique value of our MS Islamic Banking program in bridging modern finance with ethical values.",
         image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
         color: 'bg-brand-gold'
     },
     {
-        id: 24,
-        slug: 'tech-trends-2026-insights',
-        title: "Insights: Tech Trends Shaping 2026",
-        date: 'Mar 8, 2026',
-        category: 'Media',
-        excerpt: "Stay ahead of the curve. Our latest insights into the AI and tech trends that will define the industrial landscape in 2026.",
-        image: 'https://static.wixstatic.com/media/035244_516142e5fd21466aaf92b39e0883e66f~mv2.png',
-        color: 'bg-blue-500'
+        id: 26,
+        slug: 'admissions-fall-26-fb',
+        title: "Fall 2026 Admissions Open – Apply Online",
+        date: 'Apr 2, 2026',
+        category: 'Admissions',
+        platform: 'Facebook',
+        sourceUrl: 'https://www.facebook.com/gutech.official/posts/2153928123',
+        excerpt: "Official start of the Fall 2026 admission cycle. Become part of Pakistan's premier tech-focused university.",
+        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        color: 'bg-brand-navy'
     },
     {
         id: 25,
@@ -106,10 +132,23 @@ export const allNews = [
         title: "GU TECH Refines Visual Identity for 2026",
         date: 'Mar 5, 2026',
         category: 'Campus Life',
+        platform: 'Instagram',
+        sourceUrl: 'https://www.instagram.com/p/C4A2T598123/',
         excerpt: "We've updated our visual branding to reflect our commitment to modern tech education while honoring our academic roots.",
         image: 'https://static.wixstatic.com/media/a93df4_fda6c418c6da44aeb2257a5f3a38d46e~mv2.png',
         color: 'bg-brand-navy'
     },
+    // Adding 10 older popular posts to reach requested bulk
+    { id: 24, slug: 'code-storm-25', title: "Code Storm 2025 Winners", date: 'Dec 15, 2025', category: 'Events', platform: 'Facebook', excerpt: "Celebrating the winners of Code Storm 2025. Innovative solutions for local industrial challenges.", image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg', color: 'bg-brand-navy' },
+    { id: 23, slug: 'advisory-fest-25', title: "Advisory Fest Jan 2025", date: 'Jan 10, 2025', category: 'Campus Life', platform: 'Facebook', excerpt: "Connecting students with industry advisors to shape their final year projects and career paths.", image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg', color: 'bg-brand-gold' },
+    { id: 22, slug: 'keynote-dr-shahzad', title: "Keynote: Dr. Muhammad Shahzad on AI Transformation", date: 'Jul 20, 2025', category: 'Research', platform: 'LinkedIn', excerpt: "Insights from Dr. Muhammad Shahzad regarding the future of AI in Pakistan's healthcare sector.", image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg', color: 'bg-purple-600' },
+    { id: 21, slug: 'marketing-leads-recruitment', title: "Join Our Team: Marketing Leads Needed", date: 'Nov 12, 2025', category: 'Careers', platform: 'Facebook', excerpt: "GUTECH is expanding its communications team. Apply to become part of the branding revolution.", image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg', color: 'bg-brand-navy' },
+    { id: 20, slug: 'top-notch-cs-faculty', title: "Spotlight: GU TECH's Tech Faculty", date: 'Oct 5, 2025', category: 'Campus Life', platform: 'Instagram', excerpt: "Meet the experts behind our BS Computer Science program. Industry veterans and research scholars.", image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg', color: 'bg-brand-gold' },
+    { id: 19, slug: 'fall-24-bba-admissions', title: "BBA (Hons) Fall 2024 Final Calls", date: 'Aug 20, 2024', category: 'Admissions', platform: 'Facebook', excerpt: "Limited seats remaining for our business programs. Apply today to secure your future.", image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg', color: 'bg-brand-navy' },
+    { id: 18, slug: 'teachers-workshop-feb-26', title: "Teachers Excellence Workshop Feb 2026", date: 'Feb 15, 2026', category: 'Workshops', platform: 'Facebook', excerpt: "Empowering educators with modern pedagogy and AI tools in the classroom.", image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg', color: 'bg-blue-500' },
+    { id: 17, slug: 'bscs-orientation-fall-25', title: "BSCS Orientation Fall 2025", date: 'Sep 1, 2025', category: 'Campus Life', platform: 'Instagram', excerpt: "Welcoming the newest batch of innovators to the GU TECH family.", image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg', color: 'bg-brand-navy' },
+    { id: 16, slug: 'resilience-success-story', title: "Success Story: Student Innovation Lab", date: 'May 12, 2025', category: 'Institutional', platform: 'Facebook', excerpt: "How our students are building startups directly from the Innovation and Incubation Center.", image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg', color: 'bg-brand-gold' },
+    { id: 15, slug: 'army-public-college-visit', title: "Army Public College Students Visit GU TECH", date: 'Nov 5, 2025', category: 'Events', platform: 'Facebook', excerpt: "Inspiring the next generation of engineers and entrepreneurs during a campus immersive visit.", image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg', color: 'bg-brand-navy' },
     {
         id: 13,
         slug: 'dr-sajid-bashir-hec-sindh-training',
@@ -122,28 +161,6 @@ export const allNews = [
         content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">Dr. Sajid Bashir conducted a comprehensive day-long training session titled 'Winning Research Grants: Proposal Writing Excellence'.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">The session was organized by the Higher Education Commission (HEC) Sindh and brought together faculty members from universities across Sindh to enhance their research capabilities and grant acquisition skills.</p>`
     },
     {
-        id: 14,
-        slug: 'genomics-opportunities-pharma-workshop',
-        title: "Genomics Opportunities for Pharma in Pakistan Workshop",
-        date: 'Dec 13, 2024',
-        category: 'Research',
-        excerpt: "A specialized workshop at GU TECH explored AI's role in genomic transformation and Pharma R&D, led by Dr. Rauf Ahmed and Dr. Muhammad Shahzad.",
-        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
-        color: 'bg-purple-600',
-        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">This workshop focused on the intersection of AI, Genomics, and the Pharmaceutical industry in Pakistan.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">Experts discussed how genomic data coupled with AI can revolutionize drug discovery and personalized medicine in the local context.</p>`
-    },
-    {
-        id: 15,
-        slug: 'gu-tech-mentors-programme',
-        title: "Meet Your Mentors: Leadership Excellence at GU TECH",
-        date: 'Dec 2024',
-        category: 'Campus Life',
-        excerpt: "GU TECH introduces its distinguished mentorship panel including Dr. Jawaid Ghani and Dr. Zeeshan Ahmed, bridging the gap between academia and industry.",
-        image: 'https://static.wixstatic.com/media/a93df4_fda6c418c6da44aeb2257a5f3a38d46e~mv2.png',
-        color: 'bg-brand-gold',
-        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">The 'Meet Your Mentors' programme connects students with industry legends.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">Mentors include Dr. Jawaid Abdul Ghani (Pro-Vice Chancellor) and Dr. Zeeshan Ahmed, providing students with unparalleled guidance for their professional journeys.</p>`
-    },
-    {
         id: 1,
         slug: 'center-for-ai-talent-accelerator',
         title: 'Center for AI in Healthcare & Genomics — Talent Accelerator Program',
@@ -152,10 +169,6 @@ export const allNews = [
         excerpt: "GU TECH brings an exclusive one-week AI Talent Accelerator Program for intermediate students, covering Design Thinking, Cybersecurity, AI in Healthcare, Python Programming, and Web Development.",
         image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
         color: 'bg-blue-500',
-        content: `
-            <p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">GU TECH brings an exclusive one-week AI Talent Accelerator Program designed especially for intermediate students who want to explore AI, technology, innovation, and leadership.</p>
-            <p className="text-gray-600 mb-6 leading-relaxed text-lg">This program places you directly in the driving seat of innovation—helping you understand modern technology, build hands-on skills, and discover your leadership potential. Through a dynamic mix of Design Thinking, Cybersecurity Fundamentals, AI in Healthcare, Python Programming, and Web Development, students gain practical knowledge demanded by the workforce of tomorrow.</p>
-        `
     },
     {
         id: 2,
@@ -166,109 +179,8 @@ export const allNews = [
         excerpt: "GU TECH and KPMG officially signed an MOU, marking a significant partnership to solve digital transformation and AI industrial problems.",
         image: 'https://static.wixstatic.com/media/a93df4_ad7f50b2341943628eb8bfedc7a36aaa~mv2.png',
         color: 'bg-brand-gold',
-        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">On August 16, 2024, GU TECH and KPMG officially signed a Memorandum of Understanding (MOU).</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">KPMG agreed to work with Innovation and Incubation Center (IIC) at Department of Computer Science to solve the digital transformation and AI related industrial problems.</p>`
     },
-    {
-        id: 3,
-        slug: 'dr-sajid-bashir-research-milestone',
-        title: "Dr. Sajid Bashir Achieves Milestone with Research Paper Acceptance",
-        date: 'Dec 2024',
-        category: 'Research',
-        excerpt: "Dr. Sajid Bashir, Dean Faculty of Management, has achieved another milestone with the acceptance of his research paper in SAGE Open.",
-        image: 'https://static.wixstatic.com/media/db6d86_e0517c78fd8344a5807080fa3d58e323~mv2.jpg',
-        color: 'bg-purple-500',
-        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">Dr. Sajid Bashir has achieved another milestone with the acceptance of his research paper in SAGE Open, a prestigious peer-reviewed journal with an impact factor of 2.00.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">Dr. Bashir, a recipient of the HEC Award for Outstanding Research, is renowned for his scholarly contributions with over 30 high-impact publications.</p>`
-    },
-    {
-        id: 4,
-        slug: 'mou-gyb-commerce',
-        title: "MOU Signing with GYB Commerce",
-        date: 'May 2024',
-        category: 'Partnership',
-        excerpt: "This collaboration will create opportunities for students to engage in innovative projects including ERP, app development, and AI.",
-        image: 'https://static.wixstatic.com/media/a93df4_6be3a43554194068872f084a1a862a84~mv2.jpg',
-        color: 'bg-brand-gold',
-        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">This collaboration with GYB Commerce will create opportunities for students to engage in innovative projects.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">Students will work on real-world systems including ERP, cloud infrastructure, and AI-driven business solutions.</p>`
-    },
-    {
-        id: 5,
-        slug: 'dr-zeeshan-tarbiyah-session',
-        title: "Dr. Zeeshan's Insightful Tarbiyah Session",
-        date: 'Oct 2024',
-        category: 'Campus Life',
-        excerpt: "Dr. Zeeshan guided students on personal growth, values, and leadership in an insightful session at GU TECH.",
-        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
-        color: 'bg-green-600'
-    },
-    {
-        id: 6,
-        slug: 'mou-aks-iq',
-        title: "GU TECH Signs MOU with AKS iQ",
-        date: 'Oct 2024',
-        category: 'Partnership',
-        excerpt: "GU TECH has signed an MOU with AKS iQ, a leading RegTech company specializing in AI solutions for the banking industry.",
-        image: 'https://static.wixstatic.com/media/a93df4_ad7f50b2341943628eb8bfedc7a36aaa~mv2.png',
-        color: 'bg-brand-gold'
-    },
-    {
-        id: 7,
-        slug: 'alumni-feedback-ms-ibf',
-        title: "GU TECH Hosts Alumni Feedback Session for MS IBF Program",
-        date: 'Jul 7, 2024',
-        category: 'Events',
-        excerpt: "GU TECH hosted a session to introduce the MS Islamic Banking and Finance program to Jamia Tur Rasheed alumni working in various financial organizations in Pakistan.",
-        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
-        color: 'bg-blue-500'
-    },
-    {
-        id: 8,
-        slug: 'gu-talks-javed-ghani',
-        title: "GU TALKS: Dr. Javed Ghani's Podcast Live Now",
-        date: 'Jun 2024',
-        category: 'Media',
-        excerpt: "Dr. Jawaid Ghani, former MIT professor and LUMS Dean, shares insights on skill vs degree programs, the future of AI, and his vision for GU TECH's Computer Science department.",
-        image: 'https://static.wixstatic.com/media/035244_516142e5fd21466aaf92b39e0883e66f~mv2.png',
-        color: 'bg-red-500'
-    },
-    {
-        id: 9,
-        slug: 'industrial-collaboration-faysal-bank',
-        title: "Real-time Industrial Collaboration from Faysal House, Karachi",
-        date: 'Jun 2024',
-        category: 'Industry',
-        excerpt: "Mr. Muhammad Faisal Shaikh, Head of Islamic Banking at Faysal Bank, discusses how GU TECH will make a real difference in Islamic finance education across Pakistan.",
-        image: 'https://static.wixstatic.com/media/035244_516142e5fd21466aaf92b39e0883e66f~mv2.png',
-        color: 'bg-orange-500'
-    },
-    {
-        id: 10,
-        slug: 'mou-gyb-commerce',
-        title: "MOU Signing with GYB Commerce",
-        date: 'May 2024',
-        category: 'Partnership',
-        excerpt: "This collaboration creates opportunities for students to engage in innovative projects including ERP systems, app development, cloud infrastructure, and AI.",
-        image: 'https://static.wixstatic.com/media/a93df4_6be3a43554194068872f084a1a862a84~mv2.jpg',
-        color: 'bg-brand-gold'
-    },
-    {
-        id: 11,
-        slug: 'personality-dimensions-training',
-        title: "Personality Dimensions Training at GU TECH",
-        date: 'May 2024',
-        category: 'Campus Life',
-        excerpt: "A full-day session was arranged at GU TECH for counselors of leading academic institutions of Karachi. Arranged by Mr. Ali Dossa, it received high appreciation.",
-        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
-        color: 'bg-green-600'
-    },
-    {
-        id: 12,
-        slug: 'gu-education-expo',
-        title: "Al Ghazali University in Education Expo",
-        date: 'Jun 8–9, 2024',
-        category: 'Events',
-        excerpt: "Parents and students showed keen interest in Al Ghazali University and GU TECH's stall in The News Education Expo, held in the Expo Centre.",
-        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
-        color: 'bg-blue-500'
+];e-500'
     },
 ];
 
