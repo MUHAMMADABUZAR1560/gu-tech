@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-import { BookOpen, ArrowRight, Facebook, Instagram, Linkedin, ExternalLink } from 'lucide-react';
+import { BookOpen, ArrowRight, ExternalLink } from 'lucide-react';
 import { allNews } from '../data/newsData';
 
 export function News() {
@@ -155,9 +155,9 @@ export function News() {
                                                 item.platform === 'Instagram' ? 'bg-[#e4405f]/90' : 
                                                 'bg-[#0077b5]/90'
                                             }`}>
-                                                {item.platform === 'Facebook' && <Facebook size={12} />}
-                                                {item.platform === 'Instagram' && <Instagram size={12} />}
-                                                {item.platform === 'LinkedIn' && <Linkedin size={12} />}
+                                                {item.platform === 'Facebook' && <span className="font-serif">f</span>}
+                                                {item.platform === 'Instagram' && <span className="font-serif">ig</span>}
+                                                {item.platform === 'LinkedIn' && <span className="font-serif">in</span>}
                                                 {item.platform} Sync
                                             </span>
                                         )}

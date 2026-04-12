@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { ProgramCard } from '../components/domain/ProgramCard';
 import { ProjectShowcase } from '../components/domain/ProjectShowcase';
-import { ArrowRight, ChevronDown, Users, BookOpen, FlaskConical, Globe, TrendingUp, GraduationCap, Briefcase, ShieldCheck, Facebook, Instagram, Linkedin, ExternalLink } from 'lucide-react';
+import { ArrowRight, ChevronDown, Users, BookOpen, FlaskConical, Globe, TrendingUp, GraduationCap, Briefcase, ShieldCheck, ExternalLink } from 'lucide-react';
 import { allNews } from '../data/newsData';
 
 const heroSlides = [
@@ -405,9 +405,9 @@ export function Home() {
                                                         news[0].platform === 'Instagram' ? 'bg-[#e4405f]/90' : 
                                                         'bg-[#0077b5]/90'
                                                     }`}>
-                                                        {news[0].platform === 'Facebook' && <Facebook size={12} />}
-                                                        {news[0].platform === 'Instagram' && <Instagram size={12} />}
-                                                        {news[0].platform === 'LinkedIn' && <Linkedin size={12} />}
+                                                        {news[0].platform === 'Facebook' && <span className="font-serif">f</span>}
+                                                        {news[0].platform === 'Instagram' && <span className="font-serif">ig</span>}
+                                                        {news[0].platform === 'LinkedIn' && <span className="font-serif">in</span>}
                                                         {news[0].platform} Sync
                                                     </span>
                                                 )}
@@ -465,9 +465,9 @@ export function Home() {
                                                     <>
                                                         <span className="w-2 h-[1px] bg-gray-200" />
                                                         <span className="text-[10px] font-black uppercase tracking-widest text-brand-navy flex items-center gap-1">
-                                                            {item.platform === 'Facebook' && <Facebook size={10} />}
-                                                            {item.platform === 'Instagram' && <Instagram size={10} />}
-                                                            {item.platform === 'LinkedIn' && <Linkedin size={10} />}
+                                                            {item.platform === 'Facebook' && <span className="font-serif">f</span>}
+                                                            {item.platform === 'Instagram' && <span className="font-serif">ig</span>}
+                                                            {item.platform === 'LinkedIn' && <span className="font-serif">in</span>}
                                                             {item.platform}
                                                         </span>
                                                     </>
