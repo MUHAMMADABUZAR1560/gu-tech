@@ -93,13 +93,22 @@ export function OurFaculty() {
                         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
                             {displayFaculty.map((member, i) => (
                                 <div key={member._id || i} className="faculty-card bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-[box-shadow,transform] duration-300 border border-gray-100 group relative">
-                                    <div className="h-32 sm:h-48 bg-brand-navy relative flex items-center justify-center overflow-hidden">
+                                    <div className="h-48 sm:h-56 bg-gray-100 relative flex items-center justify-center overflow-hidden">
                                         {member.image ? (
-                                            <img src={member.image} alt={member.name} referrerPolicy="no-referrer" className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" />
+                                            <img
+                                                src={member.image}
+                                                alt={member.name}
+                                                referrerPolicy="no-referrer"
+                                                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                            />
                                         ) : (
-                                            <User size={40} className="text-white/20 group-hover:scale-110 transition-transform duration-500" />
+                                            <div className="flex flex-col items-center gap-2">
+                                                <User size={48} className="text-gray-300" />
+                                                <span className="text-xs text-gray-400 font-medium">{member.name}</span>
+                                            </div>
                                         )}
-                                        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-brand-navy/90 to-transparent z-10" />
+                                        {/* Subtle bottom gradient for department badge readability */}
+                                        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/60 to-transparent z-10" />
                                         <div className="absolute bottom-2 left-2 z-20">
                                             <div className="bg-brand-gold text-white text-[8px] sm:text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded inline-block">
                                                 {member.department || 'Faculty'}
