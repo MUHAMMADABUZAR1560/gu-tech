@@ -29,14 +29,27 @@ router.post('/webhook', async (req, res) => {
             return res.status(400).json({ success: false, message: 'Missing required fields (text, platform, external_id).' });
         }
 
-        // Check if article already exists
-        const existing = await News.findOne({ externalId: external_id });
+        // Check if article already exists (by ID or exact Title/Text match to catch cross-platform duplicates)
+        const displayTitle = title || (text.length > 60 ? text.substring(0, 60) + '...' : text);
+        const shortText = text.substring(0, 100);
+
+        const existing = await News.findOne({ 
+            $or: [
+                { externalId: external_id }, 
+                { title: displayTitle },
+                { excerpt: { $regex: new RegExp('^' + shortText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') } }
+            ] 
+        });
+
         if (existing) {
-            return res.status(200).json({ success: true, message: 'Article already synced.', data: existing });
+            return res.status(200).json({ 
+                success: true, 
+                message: 'Article already synced (cross-platform duplicate detected).', 
+                data: existing 
+            });
         }
 
         // Prepare standard fields
-        const displayTitle = title || (text.length > 60 ? text.substring(0, 60) + '...' : text);
         const slug = displayTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + external_id.substring(0, 5);
         
         const newArticle = await News.create({
