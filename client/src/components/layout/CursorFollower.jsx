@@ -102,11 +102,11 @@ export function CursorFollower() {
         <>
             <div
                 ref={cursorRef}
-                className="fixed top-0 left-0 w-3 h-3 border border-brand-gold/30 rounded-full pointer-events-none z-[9999] opacity-0 hidden md:block"
+                className="fixed top-0 left-0 w-8 h-8 border border-brand-gold/30 rounded-full pointer-events-none z-[9999] opacity-0 hidden md:block"
             />
             <div
                 ref={imgRef}
-                className="fixed top-0 left-0 w-5 h-5 pointer-events-none z-[9999] opacity-0 hidden md:block"
+                className="fixed top-0 left-0 w-8 h-8 pointer-events-none z-[9999] opacity-0 hidden md:block"
             >
                 <img src={GUTECHCURSOR} alt="GU TECH Cursor" className="w-full h-full object-contain" />
             </div>
