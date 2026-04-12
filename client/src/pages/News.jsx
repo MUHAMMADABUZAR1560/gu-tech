@@ -22,17 +22,40 @@ export function News() {
         const fetchNews = async () => {
             try {
                 const res = await fetch('/api/news');
-                if (!res.ok) throw new Error('API unavailable');
                 const data = await res.json();
-                if (data.success && data.data.length > 0) {
-                    setNews(data.data);
-                } else {
-                    // Fall back to static data if DB is empty
-                    setNews(allNews);
+                
+                // Start with our robust static sync data
+                let combinedNews = [...allNews];
+                
+                if (data.success && Array.isArray(data.data)) {
+                    // Create a map to deduplicate by slug, with live data having priority
+                    const newsMap = new Map();
+                    
+                    // Add static news first
+                    combinedNews.forEach(item => newsMap.set(item.slug, item));
+                    
+                    // Overwrite/Add with live news from API
+                    data.data.forEach(item => {
+                        // Only add if it doesn't look like a broken placeholder
+                        if (item.title && !item.title.toLowerCase().includes('404')) {
+                            newsMap.set(item.slug, {
+                                ...item,
+                                // Normalize platform field
+                                platform: item.platform || item.sourcePlatform
+                            });
+                        }
+                    });
+                    
+                    combinedNews = Array.from(newsMap.values());
                 }
+
+                // Sort by date (descending)
+                combinedNews.sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                setNews(combinedNews);
                 setLoading(false);
             } catch (err) {
-                console.error('Error fetching news, using static data:', err);
+                console.error('API Error, using static data fallback:', err);
                 setNews(allNews);
                 setLoading(false);
             }

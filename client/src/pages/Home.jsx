@@ -76,16 +76,38 @@ export function Home() {
         const fetchNews = async () => {
             try {
                 const res = await fetch('/api/news');
-                if (!res.ok) throw new Error('API unavailable');
                 const data = await res.json();
-                if (data.success && data.data.length > 0) {
-                    setNews(data.data.slice(0, 3));
-                } else {
-                    setNews(allNews.slice(0, 3));
+                
+                // Start with our robust static sync data
+                let combinedNews = [...allNews];
+                
+                if (data.success && Array.isArray(data.data)) {
+                    // Create a map to deduplicate by slug
+                    const newsMap = new Map();
+                    
+                    // Add static news first
+                    combinedNews.forEach(item => newsMap.set(item.slug, item));
+                    
+                    // Overwrite/Add with live news from API
+                    data.data.forEach(item => {
+                        // Filter out broken placeholder data
+                        if (item.title && !item.title.toLowerCase().includes('404')) {
+                            newsMap.set(item.slug, {
+                                ...item,
+                                platform: item.platform || item.sourcePlatform
+                            });
+                        }
+                    });
+                    
+                    combinedNews = Array.from(newsMap.values());
                 }
+
+                // Sort by date (descending) and take top 3
+                combinedNews.sort((a, b) => new Date(b.date) - new Date(a.date));
+                setNews(combinedNews.slice(0, 3));
                 setNewsLoading(false);
             } catch (err) {
-                console.error('Error fetching home news, using static data:', err);
+                console.error('Home News Error, using fallback:', err);
                 setNews(allNews.slice(0, 3));
                 setNewsLoading(false);
             }

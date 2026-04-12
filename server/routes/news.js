@@ -93,6 +93,8 @@ router.post('/seed', async (req, res) => {
             category: n.category,
             excerpt: n.excerpt,
             image: n.image,
+            platform: n.platform,
+            sourceUrl: n.sourceUrl,
             color: n.color || 'bg-brand-gold',
             content: n.content || ''
         })));
