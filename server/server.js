@@ -27,6 +27,7 @@ app.use('/api/news', require('./routes/news'));
 app.use('/api/vacancies', require('./routes/vacancies'));
 app.use('/api/faculty', require('./routes/faculty'));
 app.use('/api/fees', require('./routes/fees'));
+app.use('/api/social-sync', require('./routes/socialSync'));
 
 app.get('/', (req, res) => {
     res.json({ message: 'GUTECH API is running' });
