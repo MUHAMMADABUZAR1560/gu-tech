@@ -49,14 +49,21 @@ export function News() {
                     combinedNews = Array.from(newsMap.values());
                 }
 
-                // Sort by date (descending)
-                combinedNews.sort((a, b) => new Date(b.date) - new Date(a.date));
+                // Safe sorting with date validation
+                combinedNews.sort((a, b) => {
+                    const dateA = new Date(a.date || 0);
+                    const dateB = new Date(b.date || 0);
+                    // Handle invalid dates by pushing them to the end
+                    if (isNaN(dateA)) return 1;
+                    if (isNaN(dateB)) return -1;
+                    return dateB - dateA;
+                });
                 
                 setNews(combinedNews);
                 setLoading(false);
             } catch (err) {
-                console.error('API Error, using static data fallback:', err);
-                setNews(allNews);
+                console.error('API Error, using fallback:', err);
+                setNews(Array.isArray(allNews) ? allNews : []);
                 setLoading(false);
             }
         };

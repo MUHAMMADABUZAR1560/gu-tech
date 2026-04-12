@@ -102,13 +102,20 @@ export function Home() {
                     combinedNews = Array.from(newsMap.values());
                 }
 
-                // Sort by date (descending) and take top 3
-                combinedNews.sort((a, b) => new Date(b.date) - new Date(a.date));
+                // Safe sorting with date validation
+                combinedNews.sort((a, b) => {
+                    const dateA = new Date(a.date || 0);
+                    const dateB = new Date(b.date || 0);
+                    if (isNaN(dateA)) return 1;
+                    if (isNaN(dateB)) return -1;
+                    return dateB - dateA;
+                });
+
                 setNews(combinedNews.slice(0, 3));
                 setNewsLoading(false);
             } catch (err) {
                 console.error('Home News Error, using fallback:', err);
-                setNews(allNews.slice(0, 3));
+                setNews(Array.isArray(allNews) ? allNews.slice(0, 3) : []);
                 setNewsLoading(false);
             }
         };
