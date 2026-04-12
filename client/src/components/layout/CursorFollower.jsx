@@ -31,6 +31,7 @@ export function CursorFollower() {
 
         let idleTimer;
         let isRestricted = false;
+        let xToImg, yToImg, xToCursor, yToCursor;
 
         const ctx = gsap.context(() => {
             xToImg = gsap.quickTo(img, "x", { duration: 0.25, ease: 'power3.out' });
