@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 import { BookOpen, ArrowRight } from 'lucide-react';
+import { allNews } from '../data/newsData';
 
 export function News() {
     const ref = useRef(null);
@@ -21,13 +22,18 @@ export function News() {
         const fetchNews = async () => {
             try {
                 const res = await fetch('/api/news');
+                if (!res.ok) throw new Error('API unavailable');
                 const data = await res.json();
-                if (data.success) {
+                if (data.success && data.data.length > 0) {
                     setNews(data.data);
+                } else {
+                    // Fall back to static data if DB is empty
+                    setNews(allNews);
                 }
                 setLoading(false);
             } catch (err) {
-                console.error('Error fetching news:', err);
+                console.error('Error fetching news, using static data:', err);
+                setNews(allNews);
                 setLoading(false);
             }
         };

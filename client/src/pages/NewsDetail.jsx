@@ -22,13 +22,20 @@ export function NewsDetail() {
         const fetchArticle = async () => {
             try {
                 const res = await fetch(`/api/news/slug/${slug}`);
+                if (!res.ok) throw new Error('API unavailable');
                 const data = await res.json();
                 if (data.success) {
                     setArticle(data.data);
+                } else {
+                    // Fall back to static data
+                    const staticArticle = newsData[slug];
+                    if (staticArticle) setArticle(staticArticle);
                 }
                 setLoading(false);
             } catch (err) {
-                console.error('Error fetching article:', err);
+                console.error('Error fetching article, using static data:', err);
+                const staticArticle = newsData[slug];
+                if (staticArticle) setArticle(staticArticle);
                 setLoading(false);
             }
         };

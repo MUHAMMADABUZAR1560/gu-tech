@@ -1,27 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { User, GraduationCap, Mail, ExternalLink, Link as LinkIcon } from 'lucide-react';
+import { User, GraduationCap, Mail, ExternalLink, Link as LinkIcon, BookOpen } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { FACULTY_DATA, getFacultyList } from '../data/facultyData';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const STATIC_FACULTY = [
-    { name: 'Mufti Ehsan Waquar', title: 'Vice Chancellor', department: 'Leadership', specialization: 'MBA Banking & Finance, IoBM; MA Economics, University of Karachi', link: 'https://www.gutech.edu.pk/mufti-ehsan-waquar', image: 'https://static.wixstatic.com/media/a93df4_0a20edb9142741a5ac0c1fa4dc41e647~mv2.png/v1/crop/x_0,y_0,w_1200,h_1200/fill/w_400,h_400,al_c,q_85,usm_0.66_1.00_0.01/Mufti-Ehsan-Waqar-01.png' },
-    { name: 'Dr. Zeeshan Ahmed', title: 'Pro Chancellor', department: 'Leadership', specialization: 'PhD, Mississippi State University, USA; MBA, IBA, Pakistan; CPA', link: 'https://www.gutech.edu.pk/dr-zeeshan-ahmed', image: 'https://static.wixstatic.com/media/db6d86_a91007684e5a4cbb9e643929983769ab~mv2.jpg/v1/fill/w_400,h_400,al_c,q_80,usm_0.66_1.00_0.01/Dr_edited_edited.jpg' },
-    { name: 'Dr. Sajid Bashir', title: 'Dean, Management & Informatics', department: 'Management', specialization: 'PhD, MAJU; MS, MAJU; MBA, IIUI, Pakistan', link: 'https://www.gutech.edu.pk/dr-sajid-bashir', image: 'https://static.wixstatic.com/media/db6d86_9eea12cae3da4367954be08a1cce26f8~mv2.jpg/v1/fill/w_400,h_400,al_c,q_80,usm_0.66_1.00_0.01/Dr_edited_edited.jpg' },
-    { name: 'Dr. Jawaid Abdul Ghani', title: 'Professor', department: 'Computer Science', specialization: 'PhD, University of Pennsylvania, USA; BS, MIT, USA', link: 'https://www.gutech.edu.pk/dr-jawaid-ghani', image: 'https://static.wixstatic.com/media/db6d86_e0517c78fd8344a5807080fa3d58e323~mv2.jpg/v1/fill/w_400,h_400,al_c,q_80,usm_0.66_1.00_0.01/Dr_edited_edited_edited_edited.jpg' },
-    { name: 'Dr. Rauf Ahmed S. Malick', title: 'Professor / Chairman Computer Science', department: 'Computer Science', specialization: 'PhD, KU; M. Phil, KU; BS, SSUET, Pakistan', link: 'https://www.gutech.edu.pk/dr-rauf-malick', image: 'https://static.wixstatic.com/media/db6d86_4c5a55b638764fc28eff6e4d4f755a41~mv2.jpg/v1/fill/w_400,h_400,al_c,q_80,usm_0.66_1.00_0.01/Dr_edited.jpg' },
-    { name: 'Dr. Muhammad Shahzad', title: 'Assistant Professor', department: 'Computer Science', specialization: 'PhD, FAST NUCES; Visiting Scientist at University of Lancaster, UK', link: 'https://www.gutech.edu.pk/dr-muhammad-shahzad', image: 'https://static.wixstatic.com/media/a93df4_8d7fffd132194ea59713220a6843ee39~mv2.jpg/v1/crop/x_95,y_105,w_1449,h_1424/fill/w_400,h_400,al_c,q_80,usm_0.66_1.00_0.01/Dr_%20Shahzad%202-34.jpg' },
-    { name: 'Dr. Basharat Javed', title: 'Director GELC & Associate Professor', department: 'Management', specialization: 'PhD, CUST; MS, MAJU, Pakistan', link: 'https://www.gutech.edu.pk/dr-basharat-javed', image: 'https://static.wixstatic.com/media/db6d86_ddbdd0eb6fb24ba09052ff9ee2ad0d20~mv2.jpg/v1/fill/w_400,h_400,al_c,q_80,usm_0.66_1.00_0.01/Dr_edited_edited.jpg' },
-    { name: 'Dr. Arif Iqbal Rana', title: 'Professor', department: 'Business', specialization: 'PhD, Rensselaer Polytechnic Institute; MSc, Purdue; BS, Georgia Tech', link: 'https://www.gutech.edu.pk/dr-arif-rana', image: 'https://static.wixstatic.com/media/db6d86_a846b9b25ffd4df58bd567f927d3c2eb~mv2.jpg/v1/fill/w_400,h_400,al_c,q_80,usm_0.66_1.00_0.01/Dr_edited_edited.jpg' },
-    { name: 'Twaha Ahmed Minai', title: 'Senior Lecturer', department: 'Computer Science', specialization: 'MSC, KU; M. Phil CS, KU; MSCS, MAJU', link: 'https://www.gutech.edu.pk/twaha-ahmed', image: 'https://static.wixstatic.com/media/a93df4_dec1504919834451835f9d62fc088109~mv2.png/v1/crop/x_12,y_0,w_2376,h_2376/fill/w_400,h_400,al_c,q_85,usm_0.66_1.00_0.01/Twaha.png' },
-    { name: 'Dr. Khubaib Ahmed', title: 'Associate Professor', department: 'Computer Science', specialization: 'PhD, DHA Suffa University; M.Phil, SZABIST', link: 'https://www.gutech.edu.pk/dr-khubaib-ahmed', image: 'https://static.wixstatic.com/media/a93df4_cef14560c9ab41cea3d771cce74af350~mv2.png/v1/fill/w_400,h_400,al_c,q_85,usm_0.66_1.00_0.01/Dr%20Khubaib.png' },
-    { name: 'Dr. Muhammad Haris Mirza', title: 'Assistant Professor', department: 'Management', specialization: 'PhD in Marketing, KU; MS, Hamdard University', link: 'https://www.gutech.edu.pk/dr-muhammad-haris-mirza', image: 'https://static.wixstatic.com/media/a93df4_4109b5f42da24b7ea37deeebb42de41e~mv2.jpg/v1/fill/w_400,h_400,al_c,q_80,usm_0.66_1.00_0.01/Dr_%20Haris.jpg' },
-    { name: 'Dr. Samra Javed', title: 'Associate Professor & Director ORIC', department: 'Research', specialization: 'PhD, IoBM; MPhil, SZABIST, Pakistan', link: 'https://www.gutech.edu.pk/dr-samra-javed', image: 'https://static.wixstatic.com/media/a93df4_09e49d8439a143f4905c18be496bbbf7~mv2.jpg/v1/fill/w_400,h_400,al_c,q_80,usm_0.66_1.00_0.01/Dr_edited.jpg' },
-    { name: 'Dr. Imran Majeed', title: 'Assistant Professor & Program Coordinator', department: 'Business', specialization: 'PhD in Islamic Finance, INCEIF, Malaysia; MS Economics, IBA', link: 'https://www.gutech.edu.pk/dr-imran-majeed', image: 'https://static.wixstatic.com/media/a93df4_45688b8649524c2599cad9afb03e1490~mv2.png/v1/crop/x_0,y_5,w_2400,h_2365/fill/w_400,h_400,al_c,q_85,usm_0.66_1.00_0.01/Imran%20Majeed.png' },
-    { name: 'Syed Taloot Momin', title: 'Lab Instructor', department: 'Computer Science', specialization: 'Expertise in UAVs design; BS Computer Science, FAST-NUCES', link: 'https://www.gutech.edu.pk/syed-taloot-momin', image: 'https://static.wixstatic.com/media/a93df4_8c2fed59e15141149221d90ec41fe7da~mv2.jpeg/v1/fill/w_400,h_400,al_c,q_80,usm_0.66_1.00_0.01/WhatsApp%20Image%202025-06-23%20at%202_25_52%20PM.jpeg' },
-];
+const STATIC_FACULTY = getFacultyList().map(f => ({
+    name: f.name,
+    title: f.title,
+    department: f.department,
+    specialization: f.qualifications.join('; '),
+    slug: f.slug,
+    image: f.image,
+    publicationCount: f.publications ? f.publications.length : 0,
+}));
 
 export function OurFaculty() {
     const ref = useRef(null);
@@ -123,7 +117,18 @@ export function OurFaculty() {
                                                 <GraduationCap size={12} className="text-gray-400 shrink-0 mt-0.5" />
                                                 <p className="text-gray-500 text-[10px] sm:text-sm leading-tight line-clamp-2">{member.specialization}</p>
                                             </div>
-                                            {member.link && (
+                                            {member.slug ? (
+                                                <div className="pt-1 flex items-center gap-3">
+                                                    <Link to={`/faculty/${member.slug}`} className="text-brand-navy text-[10px] sm:text-sm font-bold flex items-center gap-1 hover:text-brand-gold transition-colors">
+                                                        View Profile <ExternalLink size={10} />
+                                                    </Link>
+                                                    {member.publicationCount > 0 && (
+                                                        <Link to={`/faculty/${member.slug}/publications`} className="text-brand-gold text-[10px] sm:text-sm font-bold flex items-center gap-1 hover:text-[#7a1518] transition-colors">
+                                                            <BookOpen size={10} /> {member.publicationCount}
+                                                        </Link>
+                                                    )}
+                                                </div>
+                                            ) : member.link && (
                                                 <div className="pt-1">
                                                     <a href={member.link} target="_blank" rel="noreferrer" className="text-brand-navy text-[10px] sm:text-sm font-bold flex items-center gap-1 hover:text-brand-gold transition-colors">
                                                         Profile <ExternalLink size={10} />

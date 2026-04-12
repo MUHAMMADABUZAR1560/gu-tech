@@ -6,6 +6,7 @@ import { Button } from '../components/ui/Button';
 import { ProgramCard } from '../components/domain/ProgramCard';
 import { ProjectShowcase } from '../components/domain/ProjectShowcase';
 import { ArrowRight, ChevronDown, Users, BookOpen, FlaskConical, Globe, TrendingUp, GraduationCap, Briefcase, ShieldCheck } from 'lucide-react';
+import { allNews } from '../data/newsData';
 
 const heroSlides = [
     {
@@ -75,14 +76,17 @@ export function Home() {
         const fetchNews = async () => {
             try {
                 const res = await fetch('/api/news');
-                if (!res.ok) return;
+                if (!res.ok) throw new Error('API unavailable');
                 const data = await res.json();
-                if (data.success) {
+                if (data.success && data.data.length > 0) {
                     setNews(data.data.slice(0, 3));
+                } else {
+                    setNews(allNews.slice(0, 3));
                 }
                 setNewsLoading(false);
             } catch (err) {
-                console.error('Error fetching home news:', err);
+                console.error('Error fetching home news, using static data:', err);
+                setNews(allNews.slice(0, 3));
                 setNewsLoading(false);
             }
         };
@@ -107,6 +111,10 @@ export function Home() {
             gsap.fromTo('.why-item',
                 { y: 30, opacity: 0 },
                 { y: 0, opacity: 1, stagger: 0.1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.why-section', start: 'top 70%' } }
+            );
+            gsap.fromTo('.news-anim',
+                { y: 40, opacity: 0 },
+                { y: 0, opacity: 1, stagger: 0.2, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.news-section', start: 'top 80%' } }
             );
         }, heroRef);
         return () => ctx.revert();
@@ -319,65 +327,97 @@ export function Home() {
             <ProjectShowcase />
 
             {/* ═══════════════════════════════ LATEST NEWS (Editorial Layout) ═══════════════════════════════ */}
-            <section className="section-white">
-                <div className="max-w-[1340px] mx-auto">
-                    <div className="flex items-end justify-between mb-16">
+            <section className="news-section section-gray relative overflow-hidden">
+                {/* Decorative background element to break the "merging" feel */}
+                <div className="absolute top-0 left-0 w-full h-1/2 bg-white/50 pointer-events-none" />
+                
+                <div className="max-w-[1340px] mx-auto relative z-10">
+                    <div className="flex items-end justify-between mb-16 news-anim">
                         <div>
                             <div className="academic-divider" />
-                            <h3 className="text-4xl md:text-5xl">Campus News</h3>
+                            <h2 className="text-4xl md:text-5xl academic-heading">Campus News</h2>
                         </div>
-                        <Link to="/news" className="text-brand-navy font-bold hover:text-brand-gold hover:underline transition-colors hidden md:block">
-                            View All Campus News →
+                        <Link to="/news" className="group flex items-center gap-2 text-brand-navy font-bold hover:text-brand-gold transition-colors hidden md:flex">
+                            View All News 
+                            <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                         </Link>
                     </div>
 
                     {newsLoading ? (
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-pulse">
-                            <div className="lg:col-span-2 bg-gray-200 h-[500px] rounded-sm"></div>
+                            <div className="lg:col-span-2 bg-gray-200 h-[500px] rounded-xl"></div>
                             <div className="lg:col-span-1 space-y-8">
-                                <div className="bg-gray-200 h-40 rounded-sm"></div>
-                                <div className="bg-gray-200 h-40 rounded-sm"></div>
+                                <div className="bg-gray-200 h-44 rounded-xl"></div>
+                                <div className="bg-gray-200 h-44 rounded-xl"></div>
                             </div>
                         </div>
                     ) : news.length === 0 ? (
-                        <div className="text-center py-10 text-gray-500 font-medium">No news articles published yet.</div>
+                        <div className="text-center py-20 text-gray-500 font-medium news-anim bg-white rounded-2xl border border-gray-100 italic">
+                            No news articles published yet. Stay tuned for updates.
+                        </div>
                     ) : (
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-16">
                             {/* Featured Story (First Item) */}
                             {news[0] && (
-                                <Link to={`/news/${news[0].slug}`} className="lg:col-span-2 group">
-                                    <div className="relative h-[400px] md:h-[500px] overflow-hidden rounded-sm mb-6">
-                                        <img src={news[0].image} alt={news[0].title} referrerPolicy="no-referrer" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                                    </div>
-                                    <div className="flex items-center gap-3 mb-3 text-sm font-bold uppercase tracking-widest text-brand-gold">
-                                        <span>{news[0].category}</span>
-                                        <span className="w-1 h-1 rounded-full bg-gray-300" />
-                                        <span className="text-gray-500">{news[0].date}</span>
-                                    </div>
-                                    <h4 className="text-3xl md:text-4xl font-outfit font-black text-brand-navy group-hover:text-brand-gold transition-colors mb-4">{news[0].title}</h4>
-                                    <p className="text-gray-600 text-lg leading-relaxed line-clamp-2 md:line-clamp-3">
-                                        {news[0].description || "Read more about the latest developments and stories happening right now at GUTECH campus."}
-                                    </p>
+                                <Link to={`/news/${news[0].slug}`} className="lg:col-span-2 group news-anim">
+                                    <article className="h-full flex flex-col">
+                                        <div className="relative h-[400px] md:h-[520px] overflow-hidden rounded-2xl mb-8 editorial-shadow editorial-card group-hover:border-brand-gold transition-all duration-500">
+                                            <img src={news[0].image} alt={news[0].title} referrerPolicy="no-referrer" loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 ease-out" />
+                                            
+                                            {/* Floating Premium Badge */}
+                                            <div className="absolute top-6 left-6 z-20">
+                                                <span className="flex items-center gap-2 bg-brand-navy/80 blur-backdrop backdrop-blur-md text-white px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-[0.2em] border border-white/10 shadow-xl">
+                                                    <div className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
+                                                    {news[0].category}
+                                                </span>
+                                            </div>
+                                            
+                                            <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                                        </div>
+                                        
+                                        <div className="pl-2">
+                                            <div className="flex items-center gap-3 mb-4 text-xs font-bold text-gray-400">
+                                                <span className="text-brand-gold uppercase tracking-widest">{news[0].date}</span>
+                                                <span className="w-1 h-1 rounded-full bg-gray-300" />
+                                                <span>{news[0].author || 'GU TECH EDITORIAL'}</span>
+                                            </div>
+                                            <h3 className="text-3xl md:text-4xl font-outfit font-black text-brand-navy group-hover:text-brand-gold transition-colors mb-4 leading-[1.15]">
+                                                {news[0].title}
+                                            </h3>
+                                            <p className="text-gray-600 text-lg leading-relaxed line-clamp-2 md:line-clamp-3 max-w-2xl">
+                                                {news[0].description || news[0].excerpt || "Read more about the latest developments and stories happening right now at GUTECH campus."}
+                                            </p>
+                                        </div>
+                                    </article>
                                 </Link>
                             )}
 
                             {/* Secondary Stories */}
-                            <div className="lg:col-span-1 flex flex-col gap-8 lg:border-l lg:border-gray-200 lg:pl-12">
+                            <div className="lg:col-span-1 flex flex-col gap-10 news-anim">
                                 {news.slice(1).map((item, i) => (
-                                    <Link key={i} to={`/news/${item.slug}`} className="group flex flex-col sm:flex-row lg:flex-col gap-6 items-start">
-                                        <div className="w-full sm:w-1/3 lg:w-full h-40 overflow-hidden rounded-sm shrink-0">
-                                            <img src={item.image} alt={item.title} referrerPolicy="no-referrer" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                                    <Link key={i} to={`/news/${item.slug}`} className="group relative flex flex-col sm:flex-row lg:flex-col gap-6 items-start pb-10 border-b border-gray-200 last:border-0 last:pb-0">
+                                        <div className="w-full sm:w-2/5 lg:w-full h-44 overflow-hidden rounded-xl shrink-0 editorial-shadow border border-transparent group-hover:border-brand-gold transition-all duration-500">
+                                            <img src={item.image} alt={item.title} referrerPolicy="no-referrer" loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                                         </div>
-                                        <div>
-                                            <div className="text-xs font-bold uppercase tracking-widest text-brand-gold mb-2">{item.category}</div>
-                                            <h5 className="text-xl font-outfit font-bold text-brand-navy group-hover:text-brand-gold transition-colors mb-2 leading-snug">{item.title}</h5>
-                                            <div className="text-sm text-gray-500 font-medium">{item.date}</div>
+                                        <div className="flex-grow">
+                                            <div className="flex items-center gap-2 mb-3">
+                                                <span className="text-[10px] font-black uppercase tracking-widest text-brand-gold">{item.category}</span>
+                                                <span className="w-4 h-[1px] bg-gray-200" />
+                                                <span className="text-[10px] text-gray-400 font-bold">{item.date}</span>
+                                            </div>
+                                            <h4 className="text-xl font-outfit font-bold text-brand-navy group-hover:text-brand-gold transition-colors mb-3 leading-snug">
+                                                {item.title}
+                                            </h4>
+                                            <div className="flex items-center gap-2 text-xs font-bold text-brand-navy uppercase tracking-tighter opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300">
+                                                Read Insight <ArrowRight size={14} className="text-brand-gold" />
+                                            </div>
                                         </div>
                                     </Link>
                                 ))}
-                                <div className="mt-auto pt-8 border-t border-gray-100 lg:hidden">
-                                    <Link to="/news" className="text-brand-navy font-bold hover:text-brand-gold text-lg">
-                                        View All Campus News →
+                                
+                                <div className="mt-4 pt-10 border-t border-gray-100 lg:hidden">
+                                    <Link to="/news" className="flex items-center justify-center gap-2 bg-brand-navy text-white py-4 rounded-xl font-bold hover:bg-brand-gold transition-colors">
+                                        View All Campus News <ArrowRight size={18} />
                                     </Link>
                                 </div>
                             </div>

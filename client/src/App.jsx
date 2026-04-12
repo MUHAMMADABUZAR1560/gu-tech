@@ -19,6 +19,8 @@ import { IslamicBanking } from './pages/IslamicBanking';
 import { Admissions } from './pages/Admissions';
 import { FeeStructure } from './pages/FeeStructure';
 import { OurFaculty } from './pages/OurFaculty';
+import { FacultyProfile } from './pages/FacultyProfile';
+import { FacultyPublications } from './pages/FacultyPublications';
 import { InnovationCenter } from './pages/InnovationCenter';
 import { DataScienceAI } from './pages/DataScienceAI';
 import { DesignThinking } from './pages/DesignThinking';
@@ -98,6 +100,8 @@ function App() {
           <Route path="/news" element={<News />} />
           <Route path="/news/:slug" element={<NewsDetail />} />
           <Route path="/faculty" element={<OurFaculty />} />
+          <Route path="/faculty/:slug" element={<FacultyProfile />} />
+          <Route path="/faculty/:slug/publications" element={<FacultyPublications />} />
           <Route path="/research" element={<InnovationCenter />} />
           <Route path="/design-thinking" element={<DesignThinking />} />
           <Route path="/projects" element={<Projects />} />
