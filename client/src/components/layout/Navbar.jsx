@@ -57,6 +57,7 @@ export function Navbar() {
     const fetchSettings = async () => {
         try {
             const res = await fetch('/api/inquiries/settings');
+            if (!res.ok) return;
             const data = await res.json();
             if (data.success) setSettings(data.data);
         } catch (err) {

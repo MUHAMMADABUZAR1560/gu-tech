@@ -75,6 +75,7 @@ export function Home() {
         const fetchNews = async () => {
             try {
                 const res = await fetch('/api/news');
+                if (!res.ok) return;
                 const data = await res.json();
                 if (data.success) {
                     setNews(data.data.slice(0, 3));
