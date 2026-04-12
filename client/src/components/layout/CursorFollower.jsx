@@ -29,7 +29,8 @@ export function CursorFollower() {
         let xMouse = window.innerWidth / 2;
         let yMouse = window.innerHeight / 2;
 
-        let xToImg, yToImg, xToCursor, yToCursor;
+        let idleTimer;
+        let isRestricted = false;
 
         const ctx = gsap.context(() => {
             xToImg = gsap.quickTo(img, "x", { duration: 0.25, ease: 'power3.out' });
@@ -42,24 +43,32 @@ export function CursorFollower() {
             xMouse = e.clientX;
             yMouse = e.clientY;
 
-            // Sudden Appearance
-            gsap.to([img, cursor], { opacity: 1, duration: 0.2, overwrite: "auto" });
+            // Only show if not hovering over restricted elements
+            if (!isRestricted) {
+                gsap.to([img, cursor], { opacity: 1, duration: 0.2, overwrite: "auto" });
+            }
 
             // Fast follow
             xToImg(xMouse);
             yToImg(yMouse);
             xToCursor(xMouse);
             yToCursor(yMouse);
+
+            // Idle Vanishing Logic
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(() => {
+                gsap.to([img, cursor], { opacity: 0, duration: 0.6 });
+            }, 2000); // 2 seconds idle
         };
 
         const addHoverEffect = () => {
-            gsap.to(img, { scale: 1.4, duration: 0.25, ease: 'back.out(2)' });
-            gsap.to(cursor, { scale: 1.6, borderColor: 'rgba(153, 29, 32, 0.4)', duration: 0.25 });
+            isRestricted = true;
+            gsap.to([img, cursor], { opacity: 0, duration: 0.2, overwrite: "auto" });
         };
 
         const removeHoverEffect = () => {
-            gsap.to(img, { scale: 1, duration: 0.25, ease: 'power2.out' });
-            gsap.to(cursor, { scale: 1, borderColor: 'rgba(197, 160, 89, 0.3)', duration: 0.25 });
+            isRestricted = false;
+            gsap.to([img, cursor], { opacity: 1, duration: 0.2, overwrite: "auto" });
         };
 
         const onMouseLeaveWindow = () => {
@@ -69,19 +78,21 @@ export function CursorFollower() {
         window.addEventListener('mousemove', onMouseMove);
         document.documentElement.addEventListener('mouseleave', onMouseLeaveWindow);
 
-        const links = document.querySelectorAll('a, button, input, textarea, select, .interactive, [role="button"]');
-        links.forEach(link => {
-            link.addEventListener('mouseenter', addHoverEffect);
-            link.addEventListener('mouseleave', removeHoverEffect);
+        // Targeted restriction for all navigation and interactive elements
+        const interactiveElements = document.querySelectorAll('a, button, input, textarea, select, .interactive, [role="button"], header, .navbar-link');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', addHoverEffect);
+            el.addEventListener('mouseleave', removeHoverEffect);
         });
 
         return () => {
             ctx.revert();
+            clearTimeout(idleTimer);
             window.removeEventListener('mousemove', onMouseMove);
             document.documentElement.removeEventListener('mouseleave', onMouseLeaveWindow);
-            links.forEach(link => {
-                link.removeEventListener('mouseenter', addHoverEffect);
-                link.removeEventListener('mouseleave', removeHoverEffect);
+            interactiveElements.forEach(el => {
+                el.removeEventListener('mouseenter', addHoverEffect);
+                el.removeEventListener('mouseleave', removeHoverEffect);
             });
         };
     }, []);
