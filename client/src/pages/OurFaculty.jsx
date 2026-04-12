@@ -93,13 +93,13 @@ export function OurFaculty() {
                         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
                             {displayFaculty.map((member, i) => (
                                 <div key={member._id || i} className="faculty-card bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-[box-shadow,transform] duration-300 border border-gray-100 group relative">
-                                    <div className="h-48 sm:h-56 bg-gray-100 relative flex items-center justify-center overflow-hidden">
+                                    <div className="h-48 sm:h-56 bg-gray-50 relative flex items-center justify-center overflow-hidden">
                                         {member.image ? (
                                             <img
                                                 src={member.image}
                                                 alt={member.name}
                                                 referrerPolicy="no-referrer"
-                                                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                                             />
                                         ) : (
                                             <div className="flex flex-col items-center gap-2">
