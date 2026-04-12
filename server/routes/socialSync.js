@@ -51,7 +51,7 @@ async function processSocialPost(postData) {
         date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
         category,
         excerpt: text.length > 150 ? text.substring(0, 150) + '...' : text,
-        image: image_url || 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        image: image_url || 'https://images.unsplash.com/photo-1541339907-16468f7318f6?auto=format&fit=crop&q=80&w=800&h=600',
         content: `<p class="text-lg leading-relaxed mb-6">${text.replace(/\n/g, '<br/>')}</p>
                   <div class="mt-8 p-6 bg-gray-50 rounded-xl border border-gray-100 italic font-medium text-brand-navy">
                     This update was originally posted on ${platform}. 
