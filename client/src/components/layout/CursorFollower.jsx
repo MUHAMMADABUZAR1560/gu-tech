@@ -106,7 +106,7 @@ export function CursorFollower() {
             />
             <div
                 ref={imgRef}
-                className="fixed top-0 left-0 w-8 h-8 pointer-events-none z-[9999] opacity-0 hidden md:block"
+                className="fixed top-0 left-0 w-12 h-12 pointer-events-none z-[9999] opacity-0 hidden md:block"
             >
                 <img src={GUTECHCURSOR} alt="GU TECH Cursor" className="w-full h-full object-contain" />
             </div>
