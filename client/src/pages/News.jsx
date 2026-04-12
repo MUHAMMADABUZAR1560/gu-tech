@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-import { BookOpen, ArrowRight } from 'lucide-react';
+import { BookOpen, ArrowRight, Facebook, Instagram, Linkedin, ExternalLink } from 'lucide-react';
 import { allNews } from '../data/newsData';
 
 export function News() {
@@ -14,7 +14,7 @@ export function News() {
     const [news, setNews] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    const categories = ['All', 'Events', 'Partnership', 'Research', 'Campus Life', 'Media', 'Industry', 'Institutional'];
+    const categories = ['All', 'Social Update', 'Events', 'Admissions', 'Partnership', 'Research', 'Campus Life', 'Media', 'Industry', 'Institutional'];
 
     const filtered = active === 'All' ? news : news.filter(n => n.category === active);
 
@@ -114,11 +114,23 @@ export function News() {
                                     <div className="absolute inset-0 bg-brand-navy/20 group-hover:bg-brand-navy/10 transition-colors" />
 
                                     {/* Badge Overlay */}
-                                    <div className="absolute top-4 left-4">
+                                    <div className="absolute top-4 left-4 flex flex-col gap-2">
                                         <span className="flex items-center gap-1.5 bg-brand-navy/90 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border border-white/10">
                                             <BookOpen size={12} className="text-brand-gold" />
                                             {item.category}
                                         </span>
+                                        {item.platform && (
+                                            <span className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest border border-white/10 shadow-xl backdrop-blur-md text-white ${
+                                                item.platform === 'Facebook' ? 'bg-[#1877f2]/90' : 
+                                                item.platform === 'Instagram' ? 'bg-[#e4405f]/90' : 
+                                                'bg-[#0077b5]/90'
+                                            }`}>
+                                                {item.platform === 'Facebook' && <Facebook size={12} />}
+                                                {item.platform === 'Instagram' && <Instagram size={12} />}
+                                                {item.platform === 'LinkedIn' && <Linkedin size={12} />}
+                                                {item.platform} Sync
+                                            </span>
+                                        )}
                                     </div>
                                 </div>
 
@@ -140,7 +152,18 @@ export function News() {
                                             Read More
                                             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                                         </span>
-                                        <div className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.5)]" />
+                                        {item.sourceUrl && (
+                                            <a 
+                                                href={item.sourceUrl} 
+                                                target="_blank" 
+                                                rel="noopener noreferrer" 
+                                                className="flex items-center gap-1 text-[10px] font-bold text-gray-400 hover:text-brand-navy transition-colors"
+                                                onClick={(e) => e.stopPropagation()}
+                                            >
+                                                <ExternalLink size={12} />
+                                                View Original
+                                            </a>
+                                        )}
                                     </div>
                                 </div>
                             </Link>

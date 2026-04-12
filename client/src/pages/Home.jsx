@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { ProgramCard } from '../components/domain/ProgramCard';
 import { ProjectShowcase } from '../components/domain/ProjectShowcase';
-import { ArrowRight, ChevronDown, Users, BookOpen, FlaskConical, Globe, TrendingUp, GraduationCap, Briefcase, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ChevronDown, Users, BookOpen, FlaskConical, Globe, TrendingUp, GraduationCap, Briefcase, ShieldCheck, Facebook, Instagram, Linkedin, ExternalLink } from 'lucide-react';
 import { allNews } from '../data/newsData';
 
 const heroSlides = [
@@ -364,12 +364,24 @@ export function Home() {
                                         <div className="relative h-[400px] md:h-[520px] overflow-hidden rounded-2xl mb-8 editorial-shadow editorial-card group-hover:border-brand-gold transition-all duration-500">
                                             <img src={news[0].image} alt={news[0].title} referrerPolicy="no-referrer" loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 ease-out" />
                                             
-                                            {/* Floating Premium Badge */}
-                                            <div className="absolute top-6 left-6 z-20">
+                                            {/* Category & Platform Badges */}
+                                            <div className="absolute top-6 left-6 flex flex-col gap-2 z-20">
                                                 <span className="flex items-center gap-2 bg-brand-navy/80 blur-backdrop backdrop-blur-md text-white px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-[0.2em] border border-white/10 shadow-xl">
                                                     <div className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                                                     {news[0].category}
                                                 </span>
+                                                {news[0].platform && (
+                                                    <span className={`flex items-center gap-2 px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-[0.2em] border border-white/10 shadow-xl backdrop-blur-md text-white ${
+                                                        news[0].platform === 'Facebook' ? 'bg-[#1877f2]/90' : 
+                                                        news[0].platform === 'Instagram' ? 'bg-[#e4405f]/90' : 
+                                                        'bg-[#0077b5]/90'
+                                                    }`}>
+                                                        {news[0].platform === 'Facebook' && <Facebook size={12} />}
+                                                        {news[0].platform === 'Instagram' && <Instagram size={12} />}
+                                                        {news[0].platform === 'LinkedIn' && <Linkedin size={12} />}
+                                                        {news[0].platform} Sync
+                                                    </span>
+                                                )}
                                             </div>
                                             
                                             <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -384,9 +396,27 @@ export function Home() {
                                             <h3 className="text-3xl md:text-4xl font-outfit font-black text-brand-navy group-hover:text-brand-gold transition-colors mb-4 leading-[1.15]">
                                                 {news[0].title}
                                             </h3>
-                                            <p className="text-gray-600 text-lg leading-relaxed line-clamp-2 md:line-clamp-3 max-w-2xl">
+                                            <p className="text-gray-600 text-lg leading-relaxed line-clamp-2 md:line-clamp-3 max-w-2xl mb-8">
                                                 {news[0].description || news[0].excerpt || "Read more about the latest developments and stories happening right now at GUTECH campus."}
                                             </p>
+                                            <div className="flex items-center justify-between mt-auto">
+                                                <div className="inline-flex items-center gap-2 bg-brand-navy text-white px-8 py-4 rounded-xl font-bold hover:bg-brand-gold transition-all duration-300 group/btn shadow-lg shadow-brand-navy/20">
+                                                    Explore Article
+                                                    <ArrowRight size={20} className="group-hover/btn:translate-x-1 transition-transform" />
+                                                </div>
+                                                {news[0].sourceUrl && (
+                                                    <a 
+                                                        href={news[0].sourceUrl} 
+                                                        target="_blank" 
+                                                        rel="noopener noreferrer" 
+                                                        className="flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-brand-navy transition-colors bg-white/50 backdrop-blur-sm px-4 py-2 rounded-lg border border-gray-100"
+                                                        onClick={(e) => e.stopPropagation()}
+                                                    >
+                                                        <ExternalLink size={16} />
+                                                        View on {news[0].platform}
+                                                    </a>
+                                                )}
+                                            </div>
                                         </div>
                                     </article>
                                 </Link>
@@ -402,14 +432,40 @@ export function Home() {
                                         <div className="flex-grow">
                                             <div className="flex items-center gap-2 mb-3">
                                                 <span className="text-[10px] font-black uppercase tracking-widest text-brand-gold">{item.category}</span>
+                                                {item.platform && (
+                                                    <>
+                                                        <span className="w-2 h-[1px] bg-gray-200" />
+                                                        <span className="text-[10px] font-black uppercase tracking-widest text-brand-navy flex items-center gap-1">
+                                                            {item.platform === 'Facebook' && <Facebook size={10} />}
+                                                            {item.platform === 'Instagram' && <Instagram size={10} />}
+                                                            {item.platform === 'LinkedIn' && <Linkedin size={10} />}
+                                                            {item.platform}
+                                                        </span>
+                                                    </>
+                                                )}
                                                 <span className="w-4 h-[1px] bg-gray-200" />
                                                 <span className="text-[10px] text-gray-400 font-bold">{item.date}</span>
                                             </div>
                                             <h4 className="text-xl font-outfit font-bold text-brand-navy group-hover:text-brand-gold transition-colors mb-3 leading-snug">
                                                 {item.title}
                                             </h4>
-                                            <div className="flex items-center gap-2 text-xs font-bold text-brand-navy uppercase tracking-tighter opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300">
-                                                Read Insight <ArrowRight size={14} className="text-brand-gold" />
+                                            <div className="flex items-center justify-between">
+                                                <div className="flex items-center gap-2 group/btn">
+                                                    <span className="text-[10px] font-black uppercase tracking-widest text-brand-navy group-hover/btn:text-brand-gold transition-colors">Read Insight</span>
+                                                    <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
+                                                </div>
+                                                {item.sourceUrl && (
+                                                    <a 
+                                                        href={item.sourceUrl} 
+                                                        target="_blank" 
+                                                        rel="noopener noreferrer" 
+                                                        className="flex items-center gap-1 text-[10px] font-bold text-gray-400 hover:text-brand-navy transition-colors shrink-0"
+                                                        onClick={(e) => e.stopPropagation()}
+                                                    >
+                                                        <ExternalLink size={10} />
+                                                        View Original
+                                                    </a>
+                                                )}
                                             </div>
                                         </div>
                                     </Link>
