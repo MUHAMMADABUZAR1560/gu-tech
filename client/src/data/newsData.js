@@ -7,6 +7,110 @@
 
 export const allNews = [
     {
+        id: 16,
+        slug: 'bscs-open-house-2026',
+        title: "BS Computer Science Open House — Shaping Futures with Purpose",
+        date: 'Apr 11, 2026',
+        category: 'Events',
+        excerpt: "Join us for an insightful Open House session dedicated to our BS Computer Science program. Meet the faculty, explore scholarships, and see your future in tech.",
+        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        color: 'bg-brand-navy',
+        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">Ready to lead the AI revolution? Join the GU TECH Open House for BS Computer Science.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">Event Highlights: Program Overview, Faculty Counseling, Scholarship Opportunities, and Application Assistance. 📅 Date: Saturday, April 11th, 2026 | 🕚 Time: 11:00 AM.</p>`
+    },
+    {
+        id: 17,
+        slug: 'fall-26-admissions-open',
+        title: "Fall 2026 Admissions Now Open at GU TECH",
+        date: 'Apr 2, 2026',
+        category: 'Admissions',
+        excerpt: "Apply now to join the next generation of tech leaders. Admissions are open for all undergraduate and graduate programs for the Fall 2026 session.",
+        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        color: 'bg-brand-gold',
+        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">Your future with purpose starts here. Fall 2026 Admissions are officially open across all departments.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">Explore programs in Computer Science, Data Science, AI, and Management. Early applications are encouraged for merit-based scholarships.</p>`
+    },
+    {
+        id: 18,
+        slug: 'ms-data-science-hec-approval',
+        title: "MS Data Science & AI Program Receives HEC Approval",
+        date: 'Apr 1, 2026',
+        category: 'Academic',
+        excerpt: "A major milestone for GU TECH as our MS Data Science & AI program receives official approval from the Higher Education Commission (HEC).",
+        image: 'https://static.wixstatic.com/media/db6d86_e0517c78fd8344a5807080fa3d58e323~mv2.jpg',
+        color: 'bg-purple-600',
+        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">We are proud to announce that the Higher Education Commission (HEC) has officially approved our MS Data Science and Artificial Intelligence program.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">This approval reinforces our commitment to academic excellence and industry-aligned higher education in the field of cutting-edge technology.</p>`
+    },
+    {
+        id: 19,
+        slug: 'odoo-erp-training-workshop',
+        title: "Hands-on Workshop: Mastering Odoo ERP Systems",
+        date: 'Mar 26, 2026',
+        category: 'Social Update',
+        excerpt: "A specialized training session for students to master Odoo ERP, the world's fastest-growing business software ecosystem.",
+        image: 'https://static.wixstatic.com/media/a93df4_6be3a43554194068872f084a1a862a84~mv2.jpg',
+        color: 'bg-blue-600',
+        content: `<p className="text-xl font-medium text-brand-navy mb-8 leading-relaxed">Students gained practical insights into Odoo ERP during this intensive workshop.</p><p className="text-gray-600 mb-6 leading-relaxed text-lg">The session covered modules ranging from CRM to Inventory Management, preparing our students for digital transformation roles in industry.</p>`
+    },
+    {
+        id: 20,
+        slug: 'admissions-round-1-deadline',
+        title: "Deadline Alert: Admissions Round 1 Closing Soon",
+        date: 'Mar 19, 2026',
+        category: 'Admissions',
+        excerpt: "Don't miss out on Round 1 admissions. Secure your spot and maximize your scholarship chances by applying before the final deadline.",
+        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        color: 'bg-red-600'
+    },
+    {
+        id: 21,
+        slug: 'leadership-mentorship-ghani',
+        title: "Leadership Insights with Dr. Javed Ghani",
+        date: 'Mar 15, 2026',
+        category: 'Social Update',
+        excerpt: "An exclusive mentorship session where Dr. Javed Ghani shared his vision on leadership and the evolving tech landscape for GU TECH students.",
+        image: 'https://static.wixstatic.com/media/035244_516142e5fd21466aaf92b39e0883e66f~mv2.png',
+        color: 'bg-brand-navy'
+    },
+    {
+        id: 22,
+        slug: 'genomics-ai-pharma-26',
+        title: "Genomics & AI: Transforming Pharma R&D",
+        date: 'Mar 12, 2026',
+        category: 'Research',
+        excerpt: "Experts from top pharma firms joined GU TECH researchers to discuss how AI is accelerating genomic research in Pakistan.",
+        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        color: 'bg-purple-500'
+    },
+    {
+        id: 23,
+        slug: 'hec-sindh-collaboration-26',
+        title: "HEC Sindh and GU TECH Strengthen Collaborative Ties",
+        date: 'Mar 10, 2026',
+        category: 'Institutional',
+        excerpt: "A high-level meeting between HEC Sindh officials and GU TECH leadership to foster research and development across the province.",
+        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        color: 'bg-brand-gold'
+    },
+    {
+        id: 24,
+        slug: 'tech-trends-2026-insights',
+        title: "Insights: Tech Trends Shaping 2026",
+        date: 'Mar 8, 2026',
+        category: 'Media',
+        excerpt: "Stay ahead of the curve. Our latest insights into the AI and tech trends that will define the industrial landscape in 2026.",
+        image: 'https://static.wixstatic.com/media/035244_516142e5fd21466aaf92b39e0883e66f~mv2.png',
+        color: 'bg-blue-500'
+    },
+    {
+        id: 25,
+        slug: 'branding-visual-update',
+        title: "GU TECH Refines Visual Identity for 2026",
+        date: 'Mar 5, 2026',
+        category: 'Campus Life',
+        excerpt: "We've updated our visual branding to reflect our commitment to modern tech education while honoring our academic roots.",
+        image: 'https://static.wixstatic.com/media/a93df4_fda6c418c6da44aeb2257a5f3a38d46e~mv2.png',
+        color: 'bg-brand-navy'
+    },
+    {
         id: 13,
         slug: 'dr-sajid-bashir-hec-sindh-training',
         title: "Dr. Sajid Bashir Trains Faculty at HEC Sindh's Workshop",
