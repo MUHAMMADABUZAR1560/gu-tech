@@ -12,7 +12,7 @@ export const allNews = [
         date: 'June 17, 2024',
         category: 'Social Update',
         excerpt: "Wishing everyone a blessed Eid-ul-Adha. May this day bring joy, prosperity, and peace to all our students and faculty members.",
-        image: 'https://static.wixstatic.com/media/ae9530_89e47228801d4133b38069527ec3c69c~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'LinkedIn',
         sourceUrl: 'https://www.linkedin.com/posts/gu-tech-ghazali-university-school-of-technology_eidmubarak-gutech-gutechuniversity-activity-7208154869502078976-G_fX'
     },
@@ -23,7 +23,7 @@ export const allNews = [
         date: 'June 10, 2024',
         category: 'Admissions',
         excerpt: "Great news! Al Ghazali University Karachi has been granted the HEC NOC to launch the MS Data Science program. Admissions open soon.",
-        image: 'https://static.wixstatic.com/media/ae9530_3ec27f8c555343c5b7828f9c6e83eb13~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1541339907-16468f7318f6?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'LinkedIn',
         sourceUrl: 'https://www.linkedin.com/posts/gu-tech-ghazali-university-school-of-technology_hec-noc-msdatascience-activity-7205562768079740928-8_mB'
     },
@@ -34,7 +34,7 @@ export const allNews = [
         date: 'May 24, 2024',
         category: 'Industry',
         excerpt: "Join our dynamic team at GU TECH. We are looking for an Assistant Manager / IT Executive to lead our digital infrastructure.",
-        image: 'https://static.wixstatic.com/media/ae9530_893df459ce1a4649734e5a953158c89423cbaa~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1523580494863-6f30b53f501c?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'LinkedIn',
         sourceUrl: 'https://www.linkedin.com/posts/gu-tech-ghazali-university-school-of-technology_hiring-itexecutive-gutech-activity-7199422345657413632-X6R_'
     },
@@ -45,7 +45,7 @@ export const allNews = [
         date: 'May 15, 2024',
         category: 'Events',
         excerpt: "Our session on 'Odoo & Its Industrial Impact' provided students with hands-on experience in one of the world's leading ERP systems.",
-        image: 'https://static.wixstatic.com/media/ae9530_23be4b3ec27f8c555343c5b7828f9c6e83eb13~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'LinkedIn',
         sourceUrl: 'https://www.linkedin.com/posts/gu-tech-ghazali-university-school-of-technology_odoo-erp-gutech-activity-7196160863004041216-9qZy'
     },
@@ -56,7 +56,7 @@ export const allNews = [
         date: 'April 20, 2024',
         category: 'Social Update',
         excerpt: "Deep dive into our MS Islamic Finance program, led by industry experts and Shariah scholars to bridge the gap in modern finance.",
-        image: 'https://static.wixstatic.com/media/ae9530_a93df4fda6c418c6da44aeb2257a5f3a38d46e~mv2.png',
+        image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'LinkedIn',
         sourceUrl: 'https://www.linkedin.com/posts/gu-tech-ghazali-university-school-of-technology_islamicbanking-gutech-education-activity-7187123471010041856-kY8y'
     },
@@ -67,7 +67,7 @@ export const allNews = [
         date: 'April 15, 2024',
         category: 'Social Update',
         excerpt: "A glimpse into life at GU TECH where innovation is part of every day. Real-world skills, real-world impact.",
-        image: 'https://static.wixstatic.com/media/ae9530_ad7f50b2341943628eb8bfedc7a36aaa~mv2.png',
+        image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Instagram',
         sourceUrl: 'https://www.instagram.com/gutech.official/'
     },
@@ -78,7 +78,7 @@ export const allNews = [
         date: 'April 12, 2024',
         category: 'Events',
         excerpt: "Engaging with the next generation of AI developers in our latest technical workshop series.",
-        image: 'https://static.wixstatic.com/media/db6d86_59ce1a4649734e5a953158c89423cbaa~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1516321497483-d706f80ee011?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Instagram',
         sourceUrl: 'https://www.instagram.com/gutech.official/'
     },
@@ -89,7 +89,7 @@ export const allNews = [
         date: 'April 10, 2024',
         category: 'Campus Life',
         excerpt: "Celebrating our students who are pushing the boundaries of what is possible in tech.",
-        image: 'https://static.wixstatic.com/media/ae9530_893df459ce1a4649734e5a953158c89423cbaa~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1581091226829-a41de174f8f4?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Instagram',
         sourceUrl: 'https://www.instagram.com/gutech.official/'
     },
@@ -100,7 +100,7 @@ export const allNews = [
         date: 'April 08, 2024',
         category: 'Admissions',
         excerpt: "Join the most innovative tech university in the region. Admissions for all programs are now open.",
-        image: 'https://static.wixstatic.com/media/ae9530_3ec27f8c555343c5b7828f9c6e83eb13~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1523240795639-650ad146e4b8?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -111,7 +111,7 @@ export const allNews = [
         date: 'April 05, 2024',
         category: 'Partnership',
         excerpt: "A successful gathering of industry leaders and students to discuss the future of the digital economy.",
-        image: 'https://static.wixstatic.com/media/a93df4_ad7f50b2341943628eb8bfedc7a36aaa~mv2.png',
+        image: 'https://images.unsplash.com/photo-1610484893708-37207c4dcf9c?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -122,7 +122,7 @@ export const allNews = [
         date: 'April 02, 2024',
         category: 'Industry',
         excerpt: "Helping our students transition from classroom to boardroom with expert guidance and corporate mentorship.",
-        image: 'https://static.wixstatic.com/media/ae9530_ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1515168833906-d2df41ea8bce?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -133,7 +133,7 @@ export const allNews = [
         date: 'March 28, 2024',
         category: 'Events',
         excerpt: "Witnessing the incredible robotics projects developed by our very own BSCS students.",
-        image: 'https://static.wixstatic.com/media/ae9530_a93df4fda6c418c6da44aeb2257a5f3a38d46e~mv2.png',
+        image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Instagram',
         sourceUrl: 'https://www.instagram.com/gutech.official/'
     },
@@ -144,7 +144,7 @@ export const allNews = [
         date: 'March 25, 2024',
         category: 'Industry',
         excerpt: "An intensive session on the latest trends in digital growth and performance marketing for BBA students.",
-        image: 'https://static.wixstatic.com/media/ae9530_89e47228801d4133b38069527ec3c69c~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Instagram',
         sourceUrl: 'https://www.instagram.com/gutech.official/'
     },
@@ -155,7 +155,7 @@ export const allNews = [
         date: 'March 20, 2024',
         category: 'Campus Life',
         excerpt: "Orientation day for our postgraduate programs. We're excited to see your research journeys begin.",
-        image: 'https://static.wixstatic.com/media/ae9530_ad7f50b2341943628eb8bfedc7a36aaa~mv2.png',
+        image: 'https://images.unsplash.com/photo-1541339907-16468f7318f6?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -166,7 +166,7 @@ export const allNews = [
         date: 'March 15, 2024',
         category: 'Research',
         excerpt: "Celebrating the winner of our annual innovation challenge for solving a complex logistics problem with AI.",
-        image: 'https://static.wixstatic.com/media/db6d86_59ce1a4649734e5a953158c89423cbaa~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1523580494863-6f30b53f501c?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -177,7 +177,7 @@ export const allNews = [
         date: 'March 08, 2024',
         category: 'Campus Life',
         excerpt: "Celebrating International Women's Day with a panel of successful female tech entrepreneurs.",
-        image: 'https://static.wixstatic.com/media/ae9530_3ec27f8c555343c5b7828f9c6e83eb13~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Instagram',
         sourceUrl: 'https://www.instagram.com/gutech.official/'
     },
@@ -188,7 +188,7 @@ export const allNews = [
         date: 'March 05, 2024',
         category: 'Research',
         excerpt: "Launching the Green-Tech initiative to integrate sustainability into all our technical projects.",
-        image: 'https://static.wixstatic.com/media/a93df4_ad7f50b2341943628eb8bfedc7a36aaa~mv2.png',
+        image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -199,7 +199,7 @@ export const allNews = [
         date: 'February 28, 2024',
         category: 'Events',
         excerpt: "Our recent hackathon produced some of the most promising startup ideas we've seen this year.",
-        image: 'https://static.wixstatic.com/media/ae9530_ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Instagram',
         sourceUrl: 'https://www.instagram.com/gutech.official/'
     },
@@ -210,7 +210,7 @@ export const allNews = [
         date: 'February 22, 2024',
         category: 'Admissions',
         excerpt: "GU TECH offers up to 100% scholarships for high achievers in the upcoming entrance test.",
-        image: 'https://static.wixstatic.com/media/ae9530_a93df4fda6c418c6da44aeb2257a5f3a38d46e~mv2.png',
+        image: 'https://images.unsplash.com/photo-1516321497483-d706f80ee011?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -221,7 +221,7 @@ export const allNews = [
         date: 'February 15, 2024',
         category: 'Research',
         excerpt: "State-of-the-art facilities designed for the inventors of tomorrow. Explore our campus today.",
-        image: 'https://static.wixstatic.com/media/ae9530_89e47228801d4133b38069527ec3c69c~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1581091226829-a41de174f8f4?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Instagram',
         sourceUrl: 'https://www.instagram.com/gutech.official/'
     },
@@ -232,7 +232,7 @@ export const allNews = [
         date: 'February 10, 2024',
         category: 'Events',
         excerpt: "Reconnecting with our graduates who are now leading major tech departments globally.",
-        image: 'https://static.wixstatic.com/media/ae9530_ad7f50b2341943628eb8bfedc7a36aaa~mv2.png',
+        image: 'https://images.unsplash.com/photo-1523240795639-650ad146e4b8?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -243,7 +243,7 @@ export const allNews = [
         date: 'February 05, 2024',
         category: 'Industry',
         excerpt: "Exploring the intersection of finance and technology with guest speakers from the banking sector.",
-        image: 'https://static.wixstatic.com/media/db6d86_59ce1a4649734e5a953158c89423cbaa~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1610484893708-37207c4dcf9c?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -254,7 +254,7 @@ export const allNews = [
         date: 'January 28, 2024',
         category: 'Campus Life',
         excerpt: "A creative exhibition showcasing how our students use AI tools for artistic expression.",
-        image: 'https://static.wixstatic.com/media/ae9530_3ec27f8c555343c5b7828f9c6e83eb13~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1515168833906-d2df41ea8bce?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Instagram',
         sourceUrl: 'https://www.instagram.com/gutech.official/'
     },
@@ -265,7 +265,7 @@ export const allNews = [
         date: 'January 20, 2024',
         category: 'Partnership',
         excerpt: "A landmark agreement to collaborate on large-scale machine learning and data science projects.",
-        image: 'https://static.wixstatic.com/media/a93df4_ad7f50b2341943628eb8bfedc7a36aaa~mv2.png',
+        image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -276,7 +276,7 @@ export const allNews = [
         date: 'January 15, 2024',
         category: 'Events',
         excerpt: "Celebrating teamwork and athletic excellence across our diverse student body.",
-        image: 'https://static.wixstatic.com/media/ae9530_ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -287,7 +287,7 @@ export const allNews = [
         date: 'January 05, 2024',
         category: 'Research',
         excerpt: "Dedicated space for advanced mobile application development and testing.",
-        image: 'https://static.wixstatic.com/media/ae9530_a93df4fda6c418c6da44aeb2257a5f3a38d46e~mv2.png',
+        image: 'https://images.unsplash.com/photo-1541339907-16468f7318f6?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -298,7 +298,7 @@ export const allNews = [
         date: 'January 01, 2024',
         category: 'Social Update',
         excerpt: "GUTECH wishing a Happy New Year to our entire global community of learners.",
-        image: 'https://static.wixstatic.com/media/ae9530_89e47228801d4133b38069527ec3c69c~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1523580494863-6f30b53f501c?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Instagram',
         sourceUrl: 'https://www.instagram.com/gutech.official/'
     },
@@ -309,7 +309,7 @@ export const allNews = [
         date: 'December 20, 2023',
         category: 'Research',
         excerpt: "Recognizing outstanding academic contribution in the field of cybersecurity.",
-        image: 'https://static.wixstatic.com/media/ae9530_ad7f50b2341943628eb8bfedc7a36aaa~mv2.png',
+        image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -320,7 +320,7 @@ export const allNews = [
         date: 'December 15, 2023',
         category: 'Events',
         excerpt: "Over 500 prospective students visited the campus to explore our tech-inspired programs.",
-        image: 'https://static.wixstatic.com/media/db6d86_59ce1a4649734e5a953158c89423cbaa~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -331,7 +331,7 @@ export const allNews = [
         date: 'December 05, 2023',
         category: 'Campus Life',
         excerpt: "GUTECH students developing solutions for local non-profit organizations.",
-        image: 'https://static.wixstatic.com/media/ae9530_3ec27f8c555343c5b7828f9c6e83eb13~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Instagram',
         sourceUrl: 'https://www.instagram.com/gutech.official/'
     },
@@ -342,7 +342,7 @@ export const allNews = [
         date: 'November 25, 2023',
         category: 'Events',
         excerpt: "Deep dive into decentralized finance and the impact of blockchain on global industry.",
-        image: 'https://static.wixstatic.com/media/a93df4_ad7f50b2341943628eb8bfedc7a36aaa~mv2.png',
+        image: 'https://images.unsplash.com/photo-1516321497483-d706f80ee011?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -353,7 +353,7 @@ export const allNews = [
         date: 'November 15, 2023',
         category: 'Campus Life',
         excerpt: "Bridging the gap between a great idea and a successful startup founder.",
-        image: 'https://static.wixstatic.com/media/ae9530_ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1581091226829-a41de174f8f4?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Facebook',
         sourceUrl: 'https://www.facebook.com/gutech.official/'
     },
@@ -364,7 +364,7 @@ export const allNews = [
         date: 'November 05, 2023',
         category: 'Campus Life',
         excerpt: "Welcome to the GUTECH community. We can't wait to see what you build.",
-        image: 'https://static.wixstatic.com/media/ae9530_a93df4fda6c418c6da44aeb2257a5f3a38d46e~mv2.png',
+        image: 'https://images.unsplash.com/photo-1523240795639-650ad146e4b8?auto=format&fit=crop&q=80&w=800&h=600',
         platform: 'Instagram',
         sourceUrl: 'https://www.instagram.com/gutech.official/'
     },
@@ -375,7 +375,7 @@ export const allNews = [
         date: 'Aug 16, 2024',
         category: 'Partnership',
         excerpt: "GU TECH and KPMG officially signed an MOU, marking a significant partnership to solve digital transformation and AI industrial problems.",
-        image: 'https://static.wixstatic.com/media/a93df4_ad7f50b2341943628eb8bfedc7a36aaa~mv2.png',
+        image: 'https://images.unsplash.com/photo-1610484893708-37207c4dcf9c?auto=format&fit=crop&q=80&w=800&h=600',
         color: 'bg-brand-gold'
     },
     {
@@ -385,7 +385,7 @@ export const allNews = [
         date: 'Oct 25, 2024',
         category: 'Events',
         excerpt: "Celebrating the achievements of our graduates as they embark on their professional journeys in the global tech industry.",
-        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1515168833906-d2df41ea8bce?auto=format&fit=crop&q=80&w=800&h=600',
         color: 'bg-blue-500'
     }
 ];

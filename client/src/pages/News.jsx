@@ -7,6 +7,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 import { BookOpen, ArrowRight, ExternalLink } from 'lucide-react';
 import { allNews } from '../data/newsData';
+import { FacebookIcon, InstagramIcon, LinkedinIcon } from '../components/ui/SocialIcons';
+
+const CardWrapper = ({ item, className, children }) => {
+    if (item.sourceUrl) {
+        return <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>;
+    }
+    return <Link to={`/news/${item.slug}`} className={className}>{children}</Link>;
+};
 
 export function News() {
     const ref = useRef(null);
@@ -129,9 +137,9 @@ export function News() {
                 <div className="max-w-[1340px] mx-auto px-6 md:px-10">
                     <div className="news-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {filtered.map((item, i) => (
-                            <Link
+                            <CardWrapper
                                 key={i}
-                                to={`/news/${item.slug}`}
+                                item={item}
                                 className="news-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-[box-shadow,transform,background-color] duration-300 flex flex-col group h-full border border-gray-100"
                             >
                                 {/* Image Area */}
@@ -155,10 +163,10 @@ export function News() {
                                                 item.platform === 'Instagram' ? 'bg-[#e4405f]/90' : 
                                                 'bg-[#0077b5]/90'
                                             }`}>
-                                                {item.platform === 'Facebook' && <span className="font-serif">f</span>}
-                                                {item.platform === 'Instagram' && <span className="font-serif">ig</span>}
-                                                {item.platform === 'LinkedIn' && <span className="font-serif">in</span>}
-                                                {item.platform} Sync
+                                                {item.platform === 'Facebook' && <FacebookIcon size={12} />}
+                                                {item.platform === 'Instagram' && <InstagramIcon size={12} />}
+                                                {item.platform === 'LinkedIn' && <LinkedinIcon size={12} />}
+                                                {item.platform}
                                             </span>
                                         )}
                                     </div>
@@ -196,7 +204,7 @@ export function News() {
                                         )}
                                     </div>
                                 </div>
-                            </Link>
+                            </CardWrapper>
                         ))}
                     </div>
                     {filtered.length === 0 && (

@@ -7,28 +7,36 @@ import { ProgramCard } from '../components/domain/ProgramCard';
 import { ProjectShowcase } from '../components/domain/ProjectShowcase';
 import { ArrowRight, ChevronDown, Users, BookOpen, FlaskConical, Globe, TrendingUp, GraduationCap, Briefcase, ShieldCheck, ExternalLink } from 'lucide-react';
 import { allNews } from '../data/newsData';
+import { FacebookIcon, InstagramIcon, LinkedinIcon } from '../components/ui/SocialIcons';
+
+const CardWrapper = ({ item, className, children }) => {
+    if (item.sourceUrl) {
+        return <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>;
+    }
+    return <Link to={`/news/${item.slug}`} className={className}>{children}</Link>;
+};
 
 const heroSlides = [
     {
-        image: 'https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=800&h=600',
         label: 'Step into Innovation',
         heading: 'Where Tech Knowledge Meets Purpose',
         sub: 'World-class faculty | Scholarships | Career-focused pathways',
     },
     {
-        image: 'https://static.wixstatic.com/media/23be4b_3ec27f8c555343c5b7828f9c6e83eb13~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=800&h=600',
         label: 'Academic Excellence',
         heading: 'Earn As You Learn — Build Your Future',
         sub: '65% academic work completed in 2 years, leaving time for earning in 3rd & 4th year.',
     },
     {
-        image: 'https://static.wixstatic.com/media/893df4_59ce1a4649734e5a953158c89423cbaa~mv2.jpg',
+        image: 'https://images.unsplash.com/photo-1541339907-16468f7318f6?auto=format&fit=crop&q=80&w=800&h=600',
         label: 'Distinguished Faculty',
         heading: 'Learn from Leaders of Top Global Schools',
         sub: 'Our faculty brings unparalleled expertise from Ivy League and top international institutions.',
     },
     {
-        image: 'https://static.wixstatic.com/media/a93df4_fda6c418c6da44aeb2257a5f3a38d46e~mv2.png',
+        image: 'https://images.unsplash.com/photo-1523580494863-6f30b53f501c?auto=format&fit=crop&q=80&w=800&h=600',
         label: 'Market-Driven',
         heading: 'Tech-Inspired Programs for the Global Market',
         sub: 'Strategic blend of industry domain knowledge and high-demand technical skills.',
@@ -263,7 +271,7 @@ export function Home() {
                         <div className="about-anim order-1 lg:order-2 relative">
                             <div className="aspect-[4/3] rounded-sm overflow-hidden shadow-2xl relative z-10">
                                 <img
-                                    src="https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg"
+                                    src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800&h=600"
                                     alt="GU TECH Campus"
                                     referrerPolicy="no-referrer"
                                     loading="lazy"
@@ -296,7 +304,7 @@ export function Home() {
                                 department="Computer Science"
                                 description="Prepare for industry from the outset, instilling entrepreneurship and innovation. Earn as you learn through IIC."
                                 link="/programs/cs"
-                                image="https://static.wixstatic.com/media/db6d86_59ce1a4649734e5a953158c89423cbaa~mv2.jpg"
+                                image="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800&h=600"
                             />
                         </div>
                         <div className="program-card-anim h-full">
@@ -306,7 +314,7 @@ export function Home() {
                                 description="Backed by leading Shariah scholars and finance experts. Equip students with comprehensive knowledge of banking and finance."
                                 isNew={true}
                                 link="/programs/islamic-finance"
-                                image="https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg"
+                                image="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800&h=600"
                             />
                         </div>
                         <div className="program-card-anim h-full">
@@ -315,7 +323,7 @@ export function Home() {
                                 department="Management Sciences"
                                 description="Market-driven program with C-suite mentorship, Python/tech skills, and on-campus incubation."
                                 link="/programs/bba"
-                                image="https://static.wixstatic.com/media/a93df4_fda6c418c6da44aeb2257a5f3a38d46e~mv2.png"
+                                image="https://images.unsplash.com/photo-1516321497483-d706f80ee011?auto=format&fit=crop&q=80&w=800&h=600"
                             />
                         </div>
                     </div>
@@ -388,7 +396,7 @@ export function Home() {
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-16">
                             {/* Featured Story (First Item) */}
                             {news[0] && (
-                                <Link to={`/news/${news[0].slug}`} className="lg:col-span-2 group news-anim">
+                                <CardWrapper item={news[0]} className="lg:col-span-2 group news-anim">
                                     <article className="h-full flex flex-col">
                                         <div className="relative h-[400px] md:h-[520px] overflow-hidden rounded-2xl mb-8 editorial-shadow editorial-card group-hover:border-brand-gold transition-all duration-500">
                                             <img src={news[0].image} alt={news[0].title} referrerPolicy="no-referrer" loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 ease-out" />
@@ -405,10 +413,10 @@ export function Home() {
                                                         news[0].platform === 'Instagram' ? 'bg-[#e4405f]/90' : 
                                                         'bg-[#0077b5]/90'
                                                     }`}>
-                                                        {news[0].platform === 'Facebook' && <span className="font-serif">f</span>}
-                                                        {news[0].platform === 'Instagram' && <span className="font-serif">ig</span>}
-                                                        {news[0].platform === 'LinkedIn' && <span className="font-serif">in</span>}
-                                                        {news[0].platform} Sync
+                                                        {news[0].platform === 'Facebook' && <FacebookIcon size={12} />}
+                                                        {news[0].platform === 'Instagram' && <InstagramIcon size={12} />}
+                                                        {news[0].platform === 'LinkedIn' && <LinkedinIcon size={12} />}
+                                                        {news[0].platform}
                                                     </span>
                                                 )}
                                             </div>
@@ -448,13 +456,13 @@ export function Home() {
                                             </div>
                                         </div>
                                     </article>
-                                </Link>
+                                </CardWrapper>
                             )}
 
                             {/* Secondary Stories */}
                             <div className="lg:col-span-1 flex flex-col gap-10 news-anim">
                                 {news.slice(1).map((item, i) => (
-                                    <Link key={i} to={`/news/${item.slug}`} className="group relative flex flex-col sm:flex-row lg:flex-col gap-6 items-start pb-10 border-b border-gray-200 last:border-0 last:pb-0">
+                                    <CardWrapper key={i} item={item} className="group relative flex flex-col sm:flex-row lg:flex-col gap-6 items-start pb-10 border-b border-gray-200 last:border-0 last:pb-0">
                                         <div className="w-full sm:w-2/5 lg:w-full h-44 overflow-hidden rounded-xl shrink-0 editorial-shadow border border-transparent group-hover:border-brand-gold transition-all duration-500">
                                             <img src={item.image} alt={item.title} referrerPolicy="no-referrer" loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                                         </div>
@@ -465,9 +473,9 @@ export function Home() {
                                                     <>
                                                         <span className="w-2 h-[1px] bg-gray-200" />
                                                         <span className="text-[10px] font-black uppercase tracking-widest text-brand-navy flex items-center gap-1">
-                                                            {item.platform === 'Facebook' && <span className="font-serif">f</span>}
-                                                            {item.platform === 'Instagram' && <span className="font-serif">ig</span>}
-                                                            {item.platform === 'LinkedIn' && <span className="font-serif">in</span>}
+                                                            {item.platform === 'Facebook' && <FacebookIcon size={10} />}
+                                                            {item.platform === 'Instagram' && <InstagramIcon size={10} />}
+                                                            {item.platform === 'LinkedIn' && <LinkedinIcon size={10} />}
                                                             {item.platform}
                                                         </span>
                                                     </>
@@ -497,7 +505,7 @@ export function Home() {
                                                 )}
                                             </div>
                                         </div>
-                                    </Link>
+                                    </CardWrapper>
                                 ))}
                                 
                                 <div className="mt-4 pt-10 border-t border-gray-100 lg:hidden">
@@ -513,7 +521,7 @@ export function Home() {
 
             {/* ═══════════════════════════════ CTA BANNER (Prestigious Banner) ═══════════════════════════════ */}
             <section className="section-padding bg-brand-gold relative overflow-hidden">
-                <div className="absolute inset-0 bg-[url('https://static.wixstatic.com/media/ae9530_a174fa9e8b9f4fba81671ea6443a57c1~mv2.jpg')] bg-cover bg-center blend-multiply opacity-20" />
+                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581091226829-a41de174f8f4?auto=format&fit=crop&q=80&w=800&h=600')] bg-cover bg-center blend-multiply opacity-20" />
                 <div className="relative z-10 max-w-[1340px] mx-auto text-center">
                     <h3 className="text-white mb-6 uppercase tracking-tighter">Take the Next Step</h3>
                     <p className="text-white/90 text-xl font-medium max-w-2xl mx-auto mb-10">
